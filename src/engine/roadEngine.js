@@ -811,7 +811,7 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
       engineT = 0.1;
       app.sfx?.engine?.setSpeed?.(clamp(scroll / baseScroll * (0.4 + 0.6 * ts), 0, 2));
     }
-    // E-Tech: petrol hum <-> electric whine
+    // E-Tech: petrol purr <-> electric chord
     const elec = sportT > 0;
     if (elec !== elecOn) {
       elecOn = elec;

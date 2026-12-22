@@ -16,6 +16,8 @@
  *     tracks: title, letter, road (phase: tutorial|bocage|coast), tri, excel, ski, end
  */
 
+import { createEngineVoice } from './engineVoice.js';
+
 const MUTE_KEY = 'op85_muted';
 const LV = { master: 0.85, music: 0.4, sfx: 0.9, loops: 0.75, reverb: 0.5, musicRev: 0.32 };
 const DUCK_LEVEL = 0.38;
@@ -59,6 +61,7 @@ function release(music) {
 function envelope(p, t0, vol, atk, dur, hold = 0) {
   vol = Math.max(0.0002, vol);
   atk = clamp(atk, 0.002, dur * 0.8);
+  p.value = 0;                      // a source may start a sample before t0: no tick
   p.setValueAtTime(0, t0);
   p.linearRampToValueAtTime(vol, t0 + atk);
   const hEnd = t0 + atk + clamp(hold || 0, 0, Math.max(0, dur - atk - 0.02));
@@ -227,9 +230,12 @@ const BANK = {
   /** Route map: the little car glides along the itinerary (opts.dur s). */
   mapDrive: (o) => {
     const d = clamp(o.dur ?? 2.4, 0.4, 4);
-    tone(420, d, { slide: 780, vol: 0.025, attack: d * 0.3, hold: d * 0.3 });
-    tone(630, d, { slide: 1170, vol: 0.008, attack: d * 0.3, hold: d * 0.3 });
-    noise(d, { ftype: 'bandpass', freq: 380, freqTo: 600, q: 0.6, vol: 0.035, attack: d * 0.3, hold: d * 0.3 });
+    // a soft little motor: separate low putts, slowly rising (no hiss, no vibrato)
+    const n = Math.round(d * 6);
+    for (let i = 0; i < n; i++) {
+      const v = 0.025 * Math.min(1, (i + 1) / 3, (n - i) / 3);
+      tone(165 * semi(5 * i / n), 0.13, { type: 'sawtooth', vol: v, at: i * d / n, attack: 0.02, filter: 900 });
+    }
   },
   /** Route map: arrival on the stop (pin drop). */
   pin: () => {
@@ -329,17 +335,14 @@ const BANK = {
     tone(180, 0.35, { slide: 340, vol: 0.035, attack: 0.08 });
   },
   sport: () => {
-    // E-Tech 100 % électrique: smooth electric spool-up + "power on" chime
-    tone(300, 0.9, { slide: 1800, vol: 0.07, attack: 0.05 });
-    tone(450, 0.9, { type: 'triangle', slide: 2700, vol: 0.02, attack: 0.05 });
-    tone(90, 0.7, { slide: 150, vol: 0.09, attack: 0.08 });
-    noise(0.8, { ftype: 'bandpass', freq: 500, freqTo: 5200, q: 1.1, vol: 0.07, attack: 0.15 });
-    for (let i = 0; i < 4; i++) noise(0.02, { ftype: 'highpass', freq: 5000, vol: 0.03, at: rnd(0, 0.25) });
-    arp([[mtof(88), 0.5, 0.35], [mtof(92), 0.58, 0.35], [mtof(95), 0.66, 0.7]], { vol: 0.045, rev: 0.35 });
+    // E-Tech 100 % électrique: warm chord swelling up + "power on" chime (no hiss, no siren)
+    for (const [m, at] of [[45, 0], [57, 0.05], [64, 0.12], [69, 0.2]]) {
+      tone(mtof(m - 5), 1.1, { type: 'triangle', slide: mtof(m), slideT: 0.35, vol: 0.05, at, attack: 0.18, hold: 0.25, filter: 500, filterTo: 1500, filterT: 0.5, rev: 0.2 });
+    }
+    arp([[mtof(81), 0.42, 0.35], [mtof(88), 0.5, 0.35], [mtof(93), 0.58, 0.7]], { vol: 0.045, rev: 0.35 });
   },
   etechOff: () => {
-    tone(1500, 0.55, { slide: 380, vol: 0.04, attack: 0.01 });
-    noise(0.3, { ftype: 'lowpass', freq: 1400, freqTo: 200, vol: 0.04, attack: 0.02 });
+    for (const m of [64, 57]) tone(mtof(m), 0.5, { type: 'triangle', slide: mtof(m - 7), vol: 0.035, attack: 0.03, filter: 900, rev: 0.12 });
   },
   regen: () => {
     tone(880, 0.16, { slide: 1320, vol: 0.04 });
@@ -515,12 +518,8 @@ const BANK = {
 
 // ------------------------------------------------------------------ continuous loops (loop bus)
 
-/**
- * Hybrid engine: very soft petrol hum + tyre/road noise + electric whine.
- * setElectric(true) = E-Tech 100 % électrique: hum fades out, whine rises. Everything follows speed.
- */
+/** Car engine: petrol purr / E-Tech electric chord (see engineVoice.js). */
 const engine = { wanted: false, nodes: null, speed: 1, electric: false };
-const HUM_ON = 0.025, HUM_ELEC = 0.002, WHINE_ELEC = 0.05, WHINE_HYBRID = 0.007;
 
 function makeNoiseLoop() {
   const s = ctx.createBufferSource();
@@ -529,72 +528,8 @@ function makeNoiseLoop() {
 }
 
 function engineBuild() {
-  if (engine.nodes || !ctx || !noiseBuf) return;
-  const t = now();
-  const out = ctx.createGain();
-  out.gain.setValueAtTime(0, t);
-  out.gain.linearRampToValueAtTime(1, t + 0.8);
-  out.connect(loopBus);
-  // petrol hum: two detuned triangles + a quiet sub saw, gently low-passed
-  const lp = ctx.createBiquadFilter();
-  lp.type = 'lowpass'; lp.Q.value = 0.6;
-  const hum = ctx.createGain();
-  hum.gain.value = engine.electric ? HUM_ELEC : HUM_ON;
-  lp.connect(hum).connect(out);
-  const oscs = [];
-  for (const det of [-7, 7]) {
-    const o = ctx.createOscillator();
-    o.type = 'triangle'; o.detune.value = det;
-    o.connect(lp); o.start(t); oscs.push(o);
-  }
-  const sub = ctx.createOscillator();
-  sub.type = 'sawtooth';
-  const subG = ctx.createGain(); subG.gain.value = 0.3;
-  sub.connect(subG).connect(lp); sub.start(t);
-  // tyres on the road
-  const road = makeNoiseLoop();
-  const bp = ctx.createBiquadFilter();
-  bp.type = 'bandpass'; bp.Q.value = 0.5;
-  const roadG = ctx.createGain(); roadG.gain.value = 0.01;
-  road.connect(bp).connect(roadG).connect(out); road.start(t);
-  // electric whine (fundamental + soft fifth)
-  const wg = ctx.createGain();
-  wg.gain.value = engine.electric ? WHINE_ELEC : WHINE_HYBRID;
-  wg.connect(out);
-  const whine = ctx.createOscillator();
-  whine.connect(wg); whine.start(t);
-  const whine2 = ctx.createOscillator();
-  const w2g = ctx.createGain(); w2g.gain.value = 0.18;
-  whine2.connect(w2g).connect(wg); whine2.start(t);
-  engine.nodes = { out, lp, hum, oscs, sub, road, bp, roadG, wg, whine, whine2, all: [...oscs, sub, road, whine, whine2] };
-  engineApply();
-}
-
-function engineApply() {
-  const n = engine.nodes;
-  if (!n) return;
-  const v = clamp(engine.speed, 0, 2);
-  const t = now();
-  const f = 46 + v * 30;
-  for (const o of n.oscs) o.frequency.setTargetAtTime(f, t, 0.15);
-  n.sub.frequency.setTargetAtTime(f / 2, t, 0.15);
-  n.lp.frequency.setTargetAtTime(170 + v * 230, t, 0.2);
-  n.bp.frequency.setTargetAtTime(380 + v * 420, t, 0.2);
-  n.roadG.gain.setTargetAtTime(0.006 + v * 0.008, t, 0.2);
-  const wf = 480 + v * 460;
-  n.whine.frequency.setTargetAtTime(wf, t, 0.2);
-  n.whine2.frequency.setTargetAtTime(wf * 1.5, t, 0.2);
-}
-
-function engineSetElectric(on) {
-  engine.electric = !!on;
-  const n = engine.nodes;
-  if (!n) return;
-  const t = now();
-  n.hum.gain.cancelScheduledValues(t);
-  n.wg.gain.cancelScheduledValues(t);
-  n.hum.gain.setTargetAtTime(on ? HUM_ELEC : HUM_ON, t, on ? 0.15 : 0.3);
-  n.wg.gain.setTargetAtTime(on ? WHINE_ELEC : WHINE_HYBRID, t, on ? 0.2 : 0.25);
+  if (engine.nodes || !ctx) return;
+  engine.nodes = createEngineVoice(ctx, loopBus, { speed: engine.speed, electric: engine.electric });
 }
 
 function teardown(n) {
@@ -1085,10 +1020,10 @@ export const sfx = {
   debugState: () => ({ state: ctx?.state ?? 'none', sfxVoices, musicVoices, track: music.cur?.id ?? null, ducked: music.ducks.size > 0 }),
 
   engine: {
-    start: safe(() => { engine.wanted = true; engineBuild(); }),
-    setSpeed: safe((v) => { engine.speed = +v || 0; engineApply(); }),
-    /** true = E-Tech 100 % électrique: petrol hum fades out, electric whine rises. */
-    setElectric: safe((v) => engineSetElectric(v)),
+    start: safe(() => { engine.wanted = true; if (!engine.nodes) engine.speed = 0; engineBuild(); }),
+    setSpeed: safe((v) => { engine.speed = +v || 0; engine.nodes?.setSpeed(engine.speed); }),
+    /** true = E-Tech 100 % électrique: petrol purr fades out, electric chord fades in. */
+    setElectric: safe((v) => { engine.electric = !!v; engine.nodes?.setElectric(engine.electric); }),
     stop: safe(() => { engine.wanted = false; engine.electric = false; const n = engine.nodes; engine.nodes = null; teardown(n); }),
   },
 
