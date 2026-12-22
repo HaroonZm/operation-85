@@ -43,7 +43,7 @@ const STEPS = [
     await say(D.tutorialStart);
     // private joke: Guy always calls before a trip to warn about the speed cameras
     await app.runScene(phoneCallScene, { call: D.phoneCall, from: 'parent_1' });
-    await say(D.phoneCall.lines.map((l) => (l.speaker === 'parent_1' ? { ...l, via: D.phoneCall.via } : l)));
+    await say(D.phoneCall.lines);
     await say(D.departureTease);
     const r = await app.runScene(roadScene, { phaseId: 'tutorial' });
     app.state.scores.tutorial = r?.score ?? 0;

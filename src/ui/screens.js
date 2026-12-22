@@ -612,6 +612,7 @@ export function endScene(app, done, { rows, total, rankTitle, relaysHit }) {
   ]);
   app.layer.append(el('div', { class: 'screen scrollable', style: 'padding-top:52px;gap:8px;overflow-y:auto;touch-action:pan-y' }, [
     el('div', { style: 'font-family:var(--font-display);font-size:38px;text-shadow:0 3px 0 #0051FF' }, ui.endTitle),
+    ui.endSubtitle ? el('div', { style: 'font-size:26px;font-weight:700;color:#F4D03F;text-align:center' }, ui.endSubtitle) : null,
     app.H >= 1000 ? family : null,   // short phones (H 900): no room, keep Rejouer/Classement on screen
     el('div', { class: 'panel' }, table),
     actions,

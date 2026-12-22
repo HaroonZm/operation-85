@@ -40,12 +40,12 @@ export function dialogueScene(app, done, { lines, location = 'maurepas' }) {
     textNode = el('span');
     nextPill = el('span', { class: 'next-pill' }, app.content.ui.tapToContinue + ' ▶');
     const bubble = el('div', { class: 'bubble big' }, [
-      el('span', { class: 'who' }, [ch.name, el('span', { class: 'role' }, line.via ?? ch.role ?? '')]),
+      el('span', { class: 'who' }, ch.name),
       textNode,
       nextPill,
     ]);
     const box = el('div', { class: 'dialogue' + (right ? ' right' : '') }, [
-      ch.avatar ? AvatarSvg(ch, { size: 130 }) : null,
+      ch.avatar ? AvatarSvg(ch, { size: 130, badge: false }) : null,
       bubble,
     ]);
     box.style.setProperty('--badge', ch.avatar?.badgeColor ?? '#0051FF');
