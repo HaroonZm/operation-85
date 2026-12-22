@@ -209,7 +209,7 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
   let msg = null;                 // { style, title, text, color, pri, dur, t, maxWait, born }
   const msgQueue = [];
   let msgClock = 0;
-  // roadRules.cards = false keeps the road clear: only messages marked `keep` are shown.
+  // roadRules.cards = false keeps the road clear: only messages marked `keep` and the first-pickup animation are shown.
   const CARDS = R.cards !== false;
   function post(m) {
     if (!CARDS && !m.keep) return;
@@ -538,7 +538,7 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
     const ev = e.ev;
     const cx = e.x, cy = e.y + e.h / 2;
     e.active = false;
-    const first = CARDS && !seenPickups[ev.id];   // first one ever: slow-motion card
+    const first = !seenPickups[ev.id];   // first one ever: slow-motion card
     seenPickups[ev.id] = true;
     const mult = scoreMult();
     if (ev.kind === 'bonus') {
@@ -2208,7 +2208,7 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
     const outK = show.out < 0 ? 0 : clamp(show.out / SHOW_OUT, 0, 1);
     const a = inK * (1 - outK);
     const cardK = easeOutBack(clamp((show.t - 0.1) / 0.35, 0, 1)) * (1 - outK);
-    const cw = 440, ch = 410, cx = W / 2, top = Math.round(H * 0.43) - ch / 2;
+    const cw = 440, ch = 366, cx = W / 2, top = Math.round(H * 0.43) - ch / 2;
     const iconY = top + 122;
     const fly = clamp((show.t - 0.05) / 0.4, 0, 1), flyE = fly * fly * (3 - 2 * fly);
 
@@ -2248,7 +2248,7 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
       g.globalAlpha = 1;
       // "new!" ribbon
       pillLabel(g, RT.newItem, cx, top, col, ev.kind === 'malus' ? '#fff' : '#0B1020');
-      // name / effect / funny line
+      // name / effect
       g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillStyle = '#fff';
       g.font = '30px "Arial Black", Arial';
@@ -2261,14 +2261,11 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
         g.fillStyle = ev.kind === 'malus' ? '#fff' : '#0B1020';
         g.fillText(ev.effect, cx, top + 293, ew - 20);
       }
-      g.fillStyle = '#FFE9A8';
-      g.font = 'italic bold 22px Arial';
-      g.fillText(`« ${ev.toast} »`, cx, top + 344, cw - 36);
       if (show.t >= SHOW_SKIP && show.out < 0) {
         g.globalAlpha = 0.85 + 0.15 * Math.sin(RTm * 6);
         g.fillStyle = '#7CFFB2';
         g.font = 'bold 20px Arial';
-        g.fillText(RT.tapToContinue, cx, top + 386, cw - 40);
+        g.fillText(RT.tapToContinue, cx, top + 340, cw - 40);
         g.globalAlpha = 1;
       }
       g.textBaseline = 'alphabetic';

@@ -290,22 +290,22 @@
         {
           "speaker": "parent_1",
           "location": "maurepas",
-          "text": "Allô Christophe ? Tu pars bientôt ?"
+          "text": "Allô Christophe ? Alors, vous partez bientôt ?"
         },
         {
           "speaker": "christophe",
           "location": "maurepas",
-          "text": "Oui, dans deux minutes."
+          "text": "On monte dans la voiture, là."
         },
         {
           "speaker": "parent_1",
           "location": "maurepas",
-          "text": "Fais bien attention aux radars !"
+          "text": "Bon. Et tu fais attention aux radars, hein !"
         },
         {
           "speaker": "christophe",
           "location": "maurepas",
-          "text": "Oui, comme à chaque fois. Bisous !"
+          "text": "Oui, oui… Tu me le dis à chaque fois ! Allez, bisous !"
         }
       ]
     },
@@ -313,36 +313,36 @@
       {
         "speaker": "wife",
         "location": "maurepas",
-        "text": "Les bagages sont dans la voiture. On y va ?"
+        "text": "Christophe, les bagages sont prêts ! Tu as encore tout rangé au millimètre dans le coffre ?"
       },
       {
         "speaker": "christophe",
         "location": "maurepas",
-        "text": "On y va. Il faut partir avant les bouchons !"
+        "text": "Évidemment ! Allez, on file avant que les Parisiens bouchent l'A11."
       }
     ],
     "departureTease": [
       {
         "speaker": "kid_2",
         "location": "maurepas",
-        "text": "Papa, le GPS dit 4 h 12."
+        "text": "Papa, le GPS dit 4 h 12. Tu vises combien, 3 h 50 ?"
       },
       {
         "speaker": "christophe",
         "location": "maurepas",
-        "text": "On va le faire en 3 h 48 !"
+        "text": "3 h 48. Attachez vos ceintures !"
       }
     ],
     "choletIntro": [
       {
         "speaker": "parent_2",
         "location": "cholet",
-        "text": "Ah, vous voilà ! Tu peux nous aider à ranger ?"
+        "text": "Ah, vous voilà enfin ! Avant le café, tu nous aides à ranger tout ce bazar ?"
       },
       {
         "speaker": "christophe",
         "location": "cholet",
-        "text": "Bien sûr. Et je rappelle que Cholet, c'est le 49, pas le 85 !"
+        "text": "Allez, je m'en occupe. Et je rappelle que Cholet c'est le 49, hein, pas le 85 !"
       }
     ],
     "choletSuccess": {
@@ -359,12 +359,12 @@
       {
         "speaker": "brother",
         "location": "mallievre",
-        "text": "Au secours Christophe ! J'ai cassé le fichier Excel du Festival de Poupet !"
+        "text": "Christophe, au secours ! J'ai fait une bêtise dans l'Excel de Poupet, y'a des #REF! partout !"
       },
       {
         "speaker": "christophe",
         "location": "mallievre",
-        "text": "Ne touche plus à rien, j'arrive."
+        "text": "Lâche la souris. Tu ne touches plus à rien, j'arrive !"
       }
     ],
     "mallievreSuccess": {
@@ -386,23 +386,23 @@
       "ticker": "IL NEIGE EN VENDÉE • ROUTES BLOQUÉES ENTRE JARD-SUR-MER ET SAINT-HILAIRE",
       "speaker": "christophe",
       "location": "jard",
-      "text": "On ne peut plus rouler. Heureusement, j'ai pris mes skis !"
+      "text": "Bon, la voiture ne passera jamais… Ça tombe bien, j'ai mes skis dans le coffre !"
     },
     "skiIntro": [
       {
         "speaker": "kid_1",
         "location": "jard",
-        "text": "On t'attend tous les trois sur le parcours !"
+        "text": "On t'attend tous les trois sur le parcours, avec du chocolat chaud !"
       },
       {
         "speaker": "kid_3",
         "location": "jard",
-        "text": "Allez Papa, tout schuss !"
+        "text": "Allez Papa… TOUT SCHUSS !"
       },
       {
         "speaker": "christophe",
         "location": "jard",
-        "text": "J'arrive !"
+        "text": "Ah, enfin ! Je n'attendais que ça !"
       }
     ],
     "finaleVictory": [
