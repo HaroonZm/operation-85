@@ -392,6 +392,12 @@ body { position: fixed; inset: 0; }
 }
 .letter-ps { font-size: 18px; font-style: italic; line-height: 1.35; margin: 14px 0 6px; opacity: 0.85; }
 .letter-accept { display: block; width: 100%; margin-top: 14px; }
+/* short letter: a card in the middle of the screen */
+.letter-short { justify-content: center; }
+.letter-short .letter-paper { flex: 0 1 auto; height: auto; padding: 34px 26px; text-align: center; }
+.letter-short .letter-greeting { margin-bottom: 20px; }
+.letter-short .letter-p { font-size: 25px; margin-bottom: 18px; }
+.letter-short .letter-hint { display: none; }
 .letter-reveal { animation: letter-in 0.6s ease-out both; }
 .letter-hint {
   font-family: var(--font-display);

@@ -115,7 +115,7 @@ function tapGuard(delay) {
 
 // ------------------------------------------------------------------ welcome letter
 /**
- * "Ordre de mission" letter from the family, revealed one paragraph per tap.
+ * Short welcome letter.
  * Content: content.intro.letter. done() when Christophe accepts the mission.
  */
 export function letterScene(app, done) {
@@ -123,21 +123,18 @@ export function letterScene(app, done) {
   let t = 0;
   const ready = tapGuard(0.5);
   const paper = el('div', { class: 'letter-paper scrollable' });
-  const hint = el('div', { class: 'letter-hint passthrough' }, L.next);
-  app.layer.append(el('div', { class: 'screen letter-screen' }, [paper, hint]));
+  const hint = el('div', { class: 'letter-hint passthrough' }, L.next ?? '');
+  app.layer.append(el('div', { class: 'screen letter-screen' + (L.next ? '' : ' letter-short') }, [paper, hint]));
 
-  // reveal queue: header block first, then each paragraph, then the signatures + button
+  // reveal queue (a short letter is a single block); optional parts are skipped when absent
   const blocks = [
     () => [
-      el('div', { class: 'letter-stamp' }, L.stamp),
-      el('div', { class: 'letter-date' }, L.date),
+      L.stamp ? el('div', { class: 'letter-stamp' }, L.stamp) : null,
+      L.date ? el('div', { class: 'letter-date' }, L.date) : null,
       el('div', { class: 'letter-greeting' }, L.greeting),
-      el('p', { class: 'letter-p' }, L.paragraphs[0]),
-    ],
-    ...L.paragraphs.slice(1).map((p) => () => [el('p', { class: 'letter-p' }, p)]),
-    () => [
-      el('p', { class: 'letter-closing' }, L.closing),
-      el('div', { class: 'letter-sigs' }, L.signatures.map((s) => {
+      ...L.paragraphs.map((p) => el('p', { class: 'letter-p' }, p)),
+      L.closing ? el('p', { class: 'letter-closing' }, L.closing) : null,
+      !L.signatures ? null : el('div', { class: 'letter-sigs' }, L.signatures.map((s) => {
         const ch = app.character(s.id);
         return el('div', { class: 'letter-sig' }, [
           ch ? AvatarSvg(ch, { size: 54, badge: false }) : null,

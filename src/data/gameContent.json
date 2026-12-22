@@ -58,24 +58,13 @@
   },
   "intro": {
     "letter": {
-      "_note": "Lettre d'accueil (1er lancement). Tout est modifiable. Pour ajouter un avatar à une signature : { \"id\": \"wife\", \"signature\": \"Odile\" }.",
-      "stamp": "ORDRE DE MISSION N° 85",
-      "date": "Noël 2026",
+      "_note": "Lettre d'accueil (1er lancement). Champs facultatifs : stamp, date, closing, signatures, ps.",
       "greeting": "Joyeux Noël Christophe !",
       "paragraphs": [
-        "Pour Noël, la Vendée et ta famille ont besoin de ton aide ! Et pour une mission pareille, il n'y avait qu'un seul nom sur la liste : le tien.",
-        "Au programme : de la conduite, du rangement, un brin de calcul… et une surprise qu'on ne te dévoilera pas ici.",
-        "Côté météo, rien à signaler. De la neige en Vendée ? Allons, ça ne s'est jamais vu… Prends quand même un bonnet, on ne sait jamais.",
-        "Pas de panique : le jeu t'attend toujours. Lis tranquillement, touche l'écran pour continuer, et on t'explique tout au fur et à mesure."
+        "Pour Noël, la Vendée et ta famille ont besoin de ton aide !",
+        "Bonne route vers Cholet !"
       ],
-      "closing": "Bonne route, et surtout… bon amusement !",
-      "signatures": [
-        {
-          "signature": "Toute ta famille"
-        }
-      ],
-      "next": "Touche l'écran pour lire la suite ▼",
-      "accept": "MISSION ACCEPTÉE !"
+      "accept": "C'est parti !"
     }
   },
   "routeMap": {
@@ -221,7 +210,7 @@
     }
   },
   "roadRules": {
-    "nearMissPoints": 50,
+    "cards": false, "nearMissPoints": 50,
     "nearMissBattery": 6,
     "cleanDrivingBatteryPerSecond": 1.5,
     "cleanDrivingPointsPerSecond": 24,
@@ -301,7 +290,7 @@
         {
           "speaker": "parent_1",
           "location": "maurepas",
-          "text": "Allô Christophe ? C'est papa. Tu ne vas pas tarder à prendre la route, là ?"
+          "text": "Allô Christophe ? Tu ne vas pas tarder à prendre la route, là ?"
         },
         {
           "speaker": "christophe",
@@ -316,7 +305,7 @@
         {
           "speaker": "christophe",
           "location": "maurepas",
-          "text": "Oui papa. Comme à chaque fois, papa. Bisous !"
+          "text": "Oui, comme à chaque fois. Bisous !"
         }
       ]
     },
@@ -658,7 +647,7 @@
     { "id": "dos_dane", "phase": "all", "kind": "bump", "label": "Dos d'âne vicieux", "short": "Dos d'âne", "toast": "Pas les jantes de 20 pouces !", "effect": "-50 pts" }
   ],
   "roadToasts": {
-    "radar": {"radarTitle": "Radar droit devant", "radarText": "Pas de mode E-Tech sous le radar !", "radarSub": "Guy t'avait prévenu", "radarOk": "Radar passé en règle", "radarOkText": "Guy est fier de toi", "radarPoints": 85, "radarFlash": "FLASHÉ !", "radarFlashText": "Souris, c'est pour l'album photo", "radarFlashSub": "Guy l'avait bien dit…"},
+    "radar": {"warn": "Radar ! Pas de mode E-Tech !", "flash": "Flashé ! Guy l'avait bien dit…", "points": 85},
     "crash": "Aïe la carrosserie !",
     "carRepairedTitle": "Garage de la Tranche",
     "carRepaired": "Carrosserie remise à neuf (-300)",

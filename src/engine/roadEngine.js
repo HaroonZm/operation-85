@@ -209,7 +209,10 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
   let msg = null;                 // { style, title, text, color, pri, dur, t, maxWait, born }
   const msgQueue = [];
   let msgClock = 0;
+  // roadRules.cards = false keeps the road clear: only messages marked `keep` are shown.
+  const CARDS = R.cards !== false;
   function post(m) {
+    if (!CARDS && !m.keep) return;
     if (!m.text && !m.title) return;
     m.t = 0; m.born = msgClock;
     m.pri ??= 1; m.dur ??= 2.6; m.maxWait ??= 4; m.style ??= 'info';
@@ -258,7 +261,7 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
   hint.style.cssText += `position:absolute;left:30px;right:30px;top:${Math.round(app.H * 0.6)}px;text-align:center;` +
     'background:rgba(11,16,32,0.82);border:2px solid rgba(255,255,255,0.25);border-radius:16px;padding:14px 16px;' +
     'font-family:var(--font-display);font-size:19px;line-height:1.3;transition:opacity 0.5s;';
-  if (lesson) hintGone = true;
+  if (lesson || !CARDS) hintGone = true;
   else app.layer.append(hint);
   function hideHint() {
     if (hintGone) return;
@@ -519,12 +522,13 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
     app.shake();
     app.vibrate(90);
     app.sfx?.play?.('hit');
-    popup(RT.crash, carX, carY - 84, '#E74C3C', 22);
+    if (CARDS) popup(RT.crash, carX, carY - 84, '#E74C3C', 22);
     burst(x ?? carX, y ?? carY - 40, 16, '#F4D03F', 260, 6);
     burst(x ?? carX, y ?? carY - 40, 10, '#2A2E37', 200, 7);
     if (health <= 0) {
       score -= R.crashPenalty;
       health = maxHealth;
+      if (!CARDS) popup(`-${R.crashPenalty}`, carX, carY - 84, '#E74C3C', 24);
       post({ title: RT.carRepairedTitle, text: RT.carRepaired, color: '#F4D03F', pri: 4, dur: 2.4 });
     }
     app.state.carHealth = health;
@@ -534,7 +538,7 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
     const ev = e.ev;
     const cx = e.x, cy = e.y + e.h / 2;
     e.active = false;
-    const first = !seenPickups[ev.id];
+    const first = CARDS && !seenPickups[ev.id];   // first one ever: slow-motion card
     seenPickups[ev.id] = true;
     const mult = scoreMult();
     if (ev.kind === 'bonus') {
@@ -924,7 +928,7 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
       if (elapsed > cfg.radarAt + 8) { radar = null; return; }          // no quiet moment: skip it
       if (elapsed < cfg.radarAt || !learnFree()) return;
       radar.state = 'warned';
-      post({ title: RD.radarTitle, text: RD.radarText, sub: RD.radarSub, color: '#F4D03F', pri: 2, dur: 3 });
+      post({ text: RD.warn, pri: 2, dur: 2.2, keep: true });
       markLearn();
     } else if (radar.state === 'warned') {
       radar.t += dt;
@@ -937,11 +941,10 @@ export function roadScene(app, done, { phaseId = 'tutorial' } = {}) {
           radarFlash = 0.45;
           app.sfx?.play?.('shutter');
           app.vibrate(50);
-          post({ title: RD.radarFlash, text: RD.radarFlashText, sub: RD.radarFlashSub, color: '#FF8A7A', pri: 3, dur: 3 });
+          post({ text: RD.flash, pri: 3, dur: 2.2, keep: true });
         } else {
           app.sfx?.play?.('bonus');
-          addScore(RD.radarPoints, carX, carY - 90);
-          post({ title: RD.radarOk, text: RD.radarOkText, color: '#7BE3A4', pri: 2, dur: 2.2 });
+          addScore(RD.points, carX, carY - 90);
         }
       }
       if (radar.y > app.H + 90) radar = null;
