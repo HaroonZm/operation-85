@@ -1,0 +1,747 @@
+{
+  "meta": {
+    "title": "OPÉRATION 85 : MISSION CHRISTOPHE",
+    "subtitle": "De Maurepas à Saint-Hilaire, un Noël pas comme les autres",
+    "homeArrivalLabel": "Saint-Hilaire",
+    "kicker": "🎄 Le Secret Santa de la famille 🎁",
+    "version": "2.0.0"
+  },
+  "ui": {
+    "start": "DÉMARRER",
+    "leaderboard": "CLASSEMENT FAMILIAL",
+    "skipTutorial": "Passer le tutoriel Maurepas → Cholet",
+    "rereadLetter": "Relire la lettre ✉️",
+    "tapToContinue": "Touche pour continuer",
+    "tapToStart": "Touche pour commencer !",
+    "ready": "PRÊT ?",
+    "go": "GO !",
+    "timeUp": "TEMPS ÉCOULÉ !",
+    "sportMode": "⚡ MODE E-TECH",
+    "battery": "Batterie",
+    "score": "Score",
+    "combo": "Combo",
+    "lives": "Carrosserie",
+    "controlsRoad": "Tape à gauche / à droite (ou swipe, ou ← →) pour changer de voie",
+    "controlsSport": "Batterie pleine : touche ⚡ MODE E-TECH (ou Espace / ↑)",
+    "controlsTri": "Glisse l'objet vers le bon bac (ou tape le bac)",
+    "controlsExcel": "Tape les cellules rouges. Alerte jaune = action rapide !",
+    "controlsSki": "Maintiens à gauche / à droite pour carver (ou ← →)",
+    "endTitle": "MISSION ACCOMPLIE",
+    "endTotal": "TOTAL",
+    "endRelays": "Bonus Enfants",
+    "endNamePlaceholder": "Ton prénom / pseudo",
+    "endSubmit": "Enregistrer mon score",
+    "endSubmitting": "Envoi…",
+    "endSaved": "Score enregistré !",
+    "endUnsavedWarn": "Ton score n'est pas encore enregistré ! Écris ton prénom, ou touche encore pour continuer sans l'enregistrer.",
+    "endSaveError": "Oups, l'enregistrement n'a pas marché. Réessaie dans un instant !",
+    "endReplay": "REJOUER",
+    "endSeeBoard": "Voir le classement",
+    "boardTitle": "CLASSEMENT FAMILIAL",
+    "boardEmpty": "Personne n'a encore joué… À toi l'honneur !",
+    "boardLocal": "Mode hors ligne : classement enregistré sur cet appareil",
+    "boardOnline": "Classement partagé en ligne",
+    "boardBack": "Retour",
+    "boardHeaders": ["#", "Joueur", "Score", "Relais"],
+    "csvExport": "Exporter en .CSV (pour un TCD)",
+    "csvFilename": "classement_operation_85.csv",
+    "mute": "Son",
+    "rotateHint": "Tourne ton téléphone en mode portrait 📱",
+    "debugTitle": "DEBUG"
+  },
+  "locations": {
+    "maurepas": { "name": "Maurepas", "dept": "78", "sky": ["#8EC5FC", "#E0F2FF"], "ground": "#7DA453" },
+    "cholet": { "name": "Cholet", "dept": "49", "sky": ["#A1C4FD", "#F6F9FF"], "ground": "#6E9A47" },
+    "mallievre": { "name": "Mallièvre", "dept": "85", "sky": ["#FAD7A1", "#FFF6E5"], "ground": "#5E8C3A" },
+    "jard": { "name": "Jard-sur-Mer", "dept": "85", "sky": ["#B8C6DB", "#F5F7FA"], "ground": "#E8D9A8" },
+    "sainthilaire": { "name": "Saint-Hilaire", "dept": "85", "sky": ["#2C3E70", "#8FA8D8"], "ground": "#F4F8FB" }
+  },
+  "intro": {
+    "letter": {
+      "_note": "Lettre d'accueil (1er lancement). Tout est modifiable. Pour ajouter un avatar à une signature : { \"id\": \"wife\", \"signature\": \"Odile\" }.",
+      "stamp": "ORDRE DE MISSION N° 85",
+      "date": "Noël 2026",
+      "greeting": "Joyeux Noël Christophe !",
+      "paragraphs": [
+        "Pour Noël, la Vendée et ta famille ont besoin de ton aide ! Et pour une mission pareille, il n'y avait qu'un seul nom sur la liste : le tien.",
+        "Au programme : de la conduite, du rangement, un brin de calcul… et une surprise qu'on ne te dévoilera pas ici.",
+        "Côté météo, rien à signaler. De la neige en Vendée ? Allons, ça ne s'est jamais vu… Prends quand même un bonnet, on ne sait jamais.",
+        "Pas de panique : le jeu t'attend toujours. Lis tranquillement, touche l'écran pour continuer, et on t'explique tout au fur et à mesure."
+      ],
+      "closing": "Bonne route, et surtout… bon amusement !",
+      "signatures": [
+        {
+          "signature": "Toute ta famille"
+        }
+      ],
+      "next": "Touche l'écran pour lire la suite ▼",
+      "accept": "MISSION ACCEPTÉE !"
+    }
+  },
+  "routeMap": {
+    "title": "CARNET DE ROUTE",
+    "stepLabel": "Étape {n}/{total}",
+    "scoreLabel": "Score total : {s} pts",
+    "gainLabel": "Étape précédente : +{s} pts !",
+    "seaLabel": "Océan Atlantique",
+    "order": ["tutorial", "tri", "bocage", "excel", "coast", "flash", "ski"],
+    "stops": [
+      { "loc": "maurepas", "x": 0.82, "y": 0.1, "side": "left" },
+      { "loc": "cholet", "x": 0.48, "y": 0.38, "side": "right" },
+      { "loc": "mallievre", "x": 0.62, "y": 0.6, "side": "right" },
+      { "loc": "jard", "x": 0.3, "y": 0.77, "side": "right", "dy": -4 },
+      { "loc": "sainthilaire", "x": 0.5, "y": 0.92, "side": "right" }
+    ],
+    "coast": [[0.1, 0], [0.12, 0.2], [0.09, 0.38], [0.15, 0.55], [0.22, 0.72], [0.24, 0.84], [0.2, 1]],
+    "steps": {
+      "tutorial": { "mode": "drive", "from": 0, "to": 1, "next": "On démarre ! Première étape : rouler de Maurepas jusqu'à Cholet." },
+      "tri": { "mode": "stop", "at": 1, "icon": "📦", "next": "Chez Guy et Paulette, à Cholet : un grand rangement t'attend." },
+      "bocage": { "mode": "drive", "from": 1, "to": 2, "next": "Cap sur Mallièvre, à travers le bocage vendéen." },
+      "excel": { "mode": "stop", "at": 2, "icon": "📊", "next": "À Mallièvre, Jean-Philippe a un petit problème… de tableur." },
+      "coast": { "mode": "drive", "from": 2, "to": 3, "next": "Direction la mer : en route pour Jard-sur-Mer !" },
+      "flash": { "mode": "stop", "at": 3, "icon": "🌨️", "snow": true, "next": "Arrivée à Jard-sur-Mer… mais que se passe-t-il dans le ciel ?" },
+      "ski": { "mode": "ski", "from": 3, "to": 4, "next": "Dernière étape : à skis jusqu'à la maison de Saint-Hilaire !" }
+    }
+  },
+  "howTo": {
+    "tri": {
+      "kicker": "TRI EXPRESS",
+      "title": "Comment jouer ?",
+      "location": "cholet",
+      "rows": [
+        { "icon": "👆", "text": "Fais glisser l'objet vers le bon bac… ou touche simplement le bac." },
+        { "icon": "🗣️", "text": "Les objets portent leur nom en patois vendéen. Tu hésites ? Un indice apparaît !" },
+        { "icon": "⏱️", "text": "Pas de panique, tu as le temps : range-en un maximum." }
+      ],
+      "button": "J'ai compris !"
+    },
+    "ski": {
+      "kicker": "SLALOM RELAIS",
+      "title": "Comment jouer ?",
+      "location": "jard",
+      "rows": [
+        { "icon": "↔️", "text": "Garde le doigt appuyé à gauche ou à droite pour tourner." },
+        { "icon": "🏔️", "text": "Dune enneigée = tremplin ! En l'air, garde le doigt d'un côté pour une vrille, ou tape pour un grab." },
+        { "icon": "🎯", "text": "Relais des enfants : touche l'écran quand le cercle se referme." }
+      ],
+      "button": "J'ai compris !"
+    },
+    "bocage": {
+      "kicker": "NOUVEAU SUR LA ROUTE",
+      "title": "Bienvenue dans le bocage !",
+      "location": "cholet",
+      "rows": [
+        { "icon": "🚜", "text": "Tracteur : il roule au pas. Double-le tranquillement." },
+        { "icon": "🚐", "text": "Camping-car : très long, change de voie en avance." },
+        { "icon": "🔄", "text": "Rond-point : une voie est fermée, décale-toi." }
+      ],
+      "button": "C'est parti !"
+    },
+    "coast": {
+      "kicker": "NOUVEAU SUR LA ROUTE",
+      "title": "Cap sur l'océan !",
+      "location": "jard",
+      "rows": [
+        { "icon": "🐦", "text": "Mouette : une ombre rouge apparaît ? Quitte vite cette voie !" },
+        { "icon": "🌊", "text": "Marée haute : une voie est inondée, évite-la." }
+      ],
+      "button": "C'est parti !"
+    }
+  },
+  "roadPhases": {
+    "tutorial": {
+      "radarAt": 6,
+      "id": "tutorial",
+      "scoreLabel": "Maurepas → Cholet",
+      "from": "maurepas",
+      "to": "cholet",
+      "duration": 25,
+      "baseSpeed": 1.0,
+      "ambiance": "highway",
+      "banners": [
+        { "at": 0, "text": "N10 — Sortie Maurepas" },
+        { "at": 9, "text": "A87 — Aire de Trémentines (recharge hybride)" },
+        { "at": 21, "text": "Cholet — 2 km" }
+      ],
+      "pickups": [
+        { "at": 4, "id": "brioche" },
+        { "at": 10, "id": "borne" },
+        { "at": 13.5, "id": "dos_dane" },
+        { "at": 20.5, "id": "brioche" }
+      ],
+      "events": ["suv_paris", "voiture", "peage", "borne", "brioche", "dos_dane"]
+    },
+    "bocage": {
+      "radarAt": 16.5,
+      "id": "bocage",
+      "scoreLabel": "Bocage (Cholet → Mallièvre)",
+      "from": "cholet",
+      "to": "mallievre",
+      "duration": 30,
+      "baseSpeed": 1.05,
+      "ambiance": "bocage",
+      "banners": [
+        { "at": 0, "text": "D752 — Bienvenue dans le Bocage" },
+        { "at": 14, "text": "Vendée (85) — Département des ronds-points" },
+        { "at": 26, "text": "Mallièvre — Petite Cité de Caractère" }
+      ],
+      "pickups": [
+        { "at": 3.5, "id": "mogettes" },
+        { "at": 11.5, "id": "trouspinette" },
+        { "at": 15, "id": "borne" },
+        { "at": 20.5, "id": "prefou" },
+        { "at": 23, "id": "dos_dane" },
+        { "at": 26.5, "id": "brioche" }
+      ],
+      "events": ["tracteur", "camping_car", "rond_point", "voiture", "brioche", "prefou", "mogettes", "trouspinette", "dos_dane", "borne"]
+    },
+    "coast": {
+      "id": "coast",
+      "scoreLabel": "Côte (Mallièvre → Jard-sur-Mer)",
+      "from": "mallievre",
+      "to": "jard",
+      "duration": 35,
+      "baseSpeed": 1.1,
+      "ambiance": "coast",
+      "snowLastSeconds": 10,
+      "banners": [
+        { "at": 0, "text": "D949 — Cap sur l'Atlantique" },
+        { "at": 14, "text": "Jard-sur-Mer — Plages & pins" },
+        { "at": 26, "text": "Météo : … de la NEIGE ?!" }
+      ],
+      "pickups": [
+        { "at": 3.5, "id": "prefou" },
+        { "at": 7.5, "id": "trouspinette" },
+        { "at": 13.5, "id": "mogettes" },
+        { "at": 20.5, "id": "borne" },
+        { "at": 23, "id": "dos_dane" },
+        { "at": 29, "id": "brioche" }
+      ],
+      "events": ["tracteur", "camping_car", "rond_point", "voiture", "mouette", "maree", "brioche", "prefou", "mogettes", "trouspinette", "dos_dane", "borne"]
+    }
+  },
+  "roadRules": {
+    "nearMissPoints": 50,
+    "nearMissBattery": 6,
+    "cleanDrivingBatteryPerSecond": 1.5,
+    "cleanDrivingPointsPerSecond": 24,
+    "trafficInterval": [2.3, 1.7],
+    "trafficPairChance": [0.04, 0.2],
+    "sportDuration": 4,
+    "sportSpeedMultiplier": 1.5,
+    "sportScoreMultiplier": 2,
+    "carHealth": 3,
+    "crashPenalty": 300,
+    "bumpPenalty": 50,
+    "tollPoints": 100,
+    "drunkDuration": 4
+  },
+  "characters": {
+    "christophe": {
+      "id": "christophe",
+      "name": "Christophe",
+      "role": "Le Héros",
+      "avatar": {
+        "skin": "#F1C6A4",
+        "hairStyle": "crop_textured",
+        "hairColor": "#D7DADF",
+        "glasses": "rimless_rect",
+        "beard": "none",
+        "topColor": "#1B2A4A",
+        "accessory": "blazer_shirt",
+        "badgeColor": "#0051FF",
+        "faceShape": "rect",
+        "wrinkles": 1,
+        "smile": "wide"
+      }
+    },
+    "wife": {
+      "id": "wife",
+      "name": "Odile",
+      "role": "Maîtresse de maison (Maurepas & Saint-Hilaire)",
+      "avatar": {"v": 2, "skin": "#F4CCA8", "faceShape": "oval", "faceWidth": 0, "jaw": 0, "chin": 0, "chinDetail": "none", "cheeks": "soft", "freckles": "none", "mole": "none", "dimples": false, "wrinkles": 0, "eyeBags": 0, "earSize": 0, "earsOut": false, "eyeShape": "dot", "eyeSize": 0, "eyeSpacing": 0, "eyeHeight": 0, "eyeColor": "#111111", "lashes": 1, "eyeshadow": "none", "browShape": "soft", "browThickness": 0, "browHeight": 0, "browColor": "auto", "noseShape": "soft", "noseSize": 0, "mouthShape": "teeth", "mouthWidth": 0, "mouthHeight": 0, "lips": "none", "hairTop": "pulled", "hairLength": "lob", "fringe": "none", "hairFlip": false, "hairVolume": 0, "earsVisible": false, "hairColor": "#E2C27D", "hairEffect": "none", "hairColor2": "#D9DCE0", "beard": "none", "beardColor": "auto", "glasses": "none", "glassesColor": "#3B2A20", "glassesThickness": 0, "glassesSize": 0, "glassesLow": 0, "lens": "clear", "top": "puffer", "topColor": "#E74C3C", "topColor2": "#FFFFFF", "pattern": "none", "build": 0, "headwear": "none", "headwearColor": "#C0392B", "earrings": "none", "earringColor": "#E8B923", "neckwear": "none", "neckwearColor": "#E74C3C", "prop": "none", "badgeColor": "#E74C3C"}
+    },
+    "parent_1": {
+      "id": "parent_1",
+      "name": "Guy",
+      "role": "Grands-parents (Cholet & Jard-sur-Mer)",
+      "avatar": {"v": 2, "skin": "#EDC09A", "faceShape": "heart", "faceWidth": 1, "jaw": 0, "chin": -0.5, "chinDetail": "none", "cheeks": "soft", "freckles": "none", "mole": "none", "dimples": false, "wrinkles": 0, "eyeBags": 1, "earSize": -0.5, "earsOut": false, "eyeShape": "happy", "eyeSize": 0, "eyeSpacing": 0, "eyeHeight": 0, "eyeColor": "#111111", "lashes": 0, "eyeshadow": "none", "browShape": "soft", "browThickness": 0, "browHeight": 0, "browColor": "auto", "noseShape": "long", "noseSize": -2, "mouthShape": "soft", "mouthWidth": 0, "mouthHeight": 0, "lips": "none", "hairTop": "side_part", "hairLength": "none", "fringe": "none", "hairFlip": false, "hairVolume": 0, "earsVisible": true, "hairColor": "#A9AEB5", "hairEffect": "none", "hairColor2": "#D9DCE0", "beard": "none", "beardColor": "auto", "glasses": "none", "glassesColor": "#2B2B2B", "glassesThickness": 0, "glassesSize": 0, "glassesLow": 0, "lens": "clear", "top": "polo", "topColor": "#2C3E50", "topColor2": "#FFFFFF", "pattern": "none", "build": 0, "headwear": "none", "headwearColor": "#1B2A4A", "earrings": "none", "earringColor": "#E8B923", "neckwear": "none", "neckwearColor": "#E74C3C", "prop": "none", "badgeColor": "#8E44AD"}
+    },
+    "parent_2": {
+      "id": "parent_2",
+      "name": "Paulette",
+      "role": "Grands-parents (Cholet & Jard-sur-Mer)",
+      "avatar": {"v": 2, "skin": "#F2C9AC", "faceShape": "oval", "faceWidth": 0.5, "jaw": 0.5, "chin": 0.5, "chinDetail": "none", "cheeks": "none", "freckles": "none", "mole": "none", "dimples": false, "wrinkles": 1, "eyeBags": 0, "earSize": 1, "earsOut": false, "eyeShape": "dot", "eyeSize": 0, "eyeSpacing": 0, "eyeHeight": 0, "eyeColor": "#111111", "lashes": 0, "eyeshadow": "none", "browShape": "soft", "browThickness": 0, "browHeight": 0, "browColor": "auto", "noseShape": "soft", "noseSize": 0, "mouthShape": "teeth", "mouthWidth": 0, "mouthHeight": -1.5, "lips": "#C4685C", "hairTop": "bowl", "hairLength": "bob", "fringe": "side", "hairFlip": true, "hairVolume": 0, "earsVisible": false, "hairColor": "#A67B5B", "hairEffect": "none", "hairColor2": "#D9DCE0", "beard": "none", "beardColor": "auto", "glasses": "none", "glassesColor": "#8C2433", "glassesThickness": 0, "glassesSize": 0, "glassesLow": 0, "lens": "clear", "top": "cardigan", "topColor": "#8C2433", "topColor2": "#FFFFFF", "pattern": "flowers", "build": 0, "headwear": "none", "headwearColor": "#C0392B", "earrings": "none", "earringColor": "#E8B923", "neckwear": "pearls", "neckwearColor": "#E74C3C", "prop": "none", "badgeColor": "#16A085"}
+    },
+    "brother": {
+      "id": "brother",
+      "name": "Jean-Philippe",
+      "role": "Organisateur Poupet (Mallièvre)",
+      "avatar": {"v": 2, "skin": "#EBBF99", "faceShape": "heart", "faceWidth": 0, "jaw": -0.5, "chin": 0.5, "chinDetail": "none", "cheeks": "soft", "freckles": "none", "mole": "none", "dimples": false, "wrinkles": 0, "eyeBags": 0, "earSize": 0, "earsOut": false, "eyeShape": "dot", "eyeSize": 0.5, "eyeSpacing": 0, "eyeHeight": 0.5, "eyeColor": "#111111", "lashes": 0, "eyeshadow": "none", "browShape": "straight", "browThickness": 0, "browHeight": 0, "browColor": "auto", "noseShape": "straight", "noseSize": 0.5, "mouthShape": "small", "mouthWidth": 0.5, "mouthHeight": 0, "lips": "none", "hairTop": "crop", "hairLength": "none", "fringe": "side", "hairFlip": false, "hairVolume": 0, "earsVisible": true, "hairColor": "#A9AEB5", "hairEffect": "none", "hairColor2": "#D9DCE0", "beard": "stubble", "beardColor": "auto", "glasses": "none", "glassesColor": "#2B2B2B", "glassesThickness": 0, "glassesSize": 0, "glassesLow": 0, "lens": "clear", "top": "hoodie", "topColor": "#F4D03F", "topColor2": "#FFFFFF", "pattern": "none", "build": 0, "headwear": "none", "headwearColor": "#C0392B", "earrings": "none", "earringColor": "#E8B923", "neckwear": "none", "neckwearColor": "#E74C3C", "prop": "none", "badgeColor": "#D4AC0D"}
+    },
+    "kid_1": {
+      "id": "kid_1",
+      "name": "Lucile",
+      "role": "Équipe Maurepas",
+      "relayLine": "Allez Papa, plante le bâton !",
+      "avatar": {"v": 2, "skin": "#F4CCA8", "faceShape": "narrow", "faceWidth": 0.5, "jaw": -0.5, "chin": 2, "chinDetail": "none", "cheeks": "soft", "freckles": "none", "mole": "none", "dimples": false, "wrinkles": 0, "eyeBags": 0, "earSize": 0, "earsOut": false, "eyeShape": "upturned", "eyeSize": 0, "eyeSpacing": 0, "eyeHeight": 0, "eyeColor": "#111111", "lashes": 2, "eyeshadow": "none", "browShape": "arched", "browThickness": 0, "browHeight": 0, "browColor": "auto", "noseShape": "soft", "noseSize": 0, "mouthShape": "soft", "mouthWidth": 0, "mouthHeight": 0, "lips": "none", "hairTop": "pulled", "hairLength": "long_wavy", "fringe": "straight", "hairFlip": false, "hairVolume": 0, "earsVisible": false, "hairColor": "#4A2E1F", "hairEffect": "none", "hairColor2": "#D9DCE0", "beard": "none", "beardColor": "auto", "glasses": "semi_round", "glassesColor": "#3B2A20", "glassesThickness": 0, "glassesSize": 0, "glassesLow": 0, "lens": "clear", "top": "sweater", "topColor": "#2980B9", "topColor2": "#FFFFFF", "pattern": "none", "build": 0, "headwear": "none", "headwearColor": "#C0392B", "earrings": "none", "earringColor": "#E8B923", "neckwear": "none", "neckwearColor": "#E74C3C", "prop": "none", "badgeColor": "#2980B9"}
+    },
+    "kid_2": {
+      "id": "kid_2",
+      "name": "Henri",
+      "role": "Équipe Maurepas",
+      "relayLine": "TOUT SCHUSS, Papa !",
+      "avatar": {"v": 2, "skin": "#F4CCA8", "faceShape": "long", "faceWidth": 0, "jaw": 0, "chin": 0, "chinDetail": "round", "cheeks": "none", "freckles": "none", "mole": "none", "dimples": false, "wrinkles": 0, "eyeBags": 0, "earSize": 0, "earsOut": false, "eyeShape": "happy", "eyeSize": 0, "eyeSpacing": 0, "eyeHeight": 0, "eyeColor": "#111111", "lashes": 0, "eyeshadow": "none", "browShape": "soft", "browThickness": 0, "browHeight": 0, "browColor": "auto", "noseShape": "straight", "noseSize": 0, "mouthShape": "smirk", "mouthWidth": 0, "mouthHeight": 0, "lips": "none", "hairTop": "crop", "hairLength": "none", "fringe": "none", "hairFlip": false, "hairVolume": 0, "earsVisible": true, "hairColor": "#2E1F18", "hairEffect": "none", "hairColor2": "#D9DCE0", "beard": "none", "beardColor": "auto", "glasses": "none", "glassesColor": "#2B2B2B", "glassesThickness": 0, "glassesSize": 0, "glassesLow": 0, "lens": "clear", "top": "sweater", "topColor": "#E67E22", "topColor2": "#FFFFFF", "pattern": "none", "build": 0, "headwear": "none", "headwearColor": "#C0392B", "earrings": "none", "earringColor": "#E8B923", "neckwear": "none", "neckwearColor": "#E74C3C", "prop": "none", "badgeColor": "#E67E22"}
+    },
+    "kid_3": {
+      "id": "kid_3",
+      "name": "Adrien",
+      "role": "Équipe Maurepas",
+      "relayLine": "Dernier virage, Saint-Hilaire en vue !",
+      "avatar": {"v": 2, "skin": "#F1C6A4", "faceShape": "oval", "faceWidth": -1.5, "jaw": 0, "chin": 0, "chinDetail": "none", "cheeks": "none", "freckles": "none", "mole": "none", "dimples": false, "wrinkles": 0, "eyeBags": 0, "earSize": 0, "earsOut": false, "eyeShape": "wink", "eyeSize": 0, "eyeSpacing": 0, "eyeHeight": 0, "eyeColor": "#111111", "lashes": 0, "eyeshadow": "none", "browShape": "soft", "browThickness": 0, "browHeight": 0, "browColor": "auto", "noseShape": "straight", "noseSize": 0, "mouthShape": "smirk", "mouthWidth": 0, "mouthHeight": 0, "lips": "none", "hairTop": "spiky", "hairLength": "none", "fringe": "none", "hairFlip": false, "hairVolume": 0, "earsVisible": true, "hairColor": "#4A3A32", "hairEffect": "none", "hairColor2": "#17120F", "beard": "goatee", "beardColor": "auto", "glasses": "none", "glassesColor": "#2B2B2B", "glassesThickness": 0, "glassesSize": 0, "glassesLow": 0, "lens": "clear", "top": "hoodie", "topColor": "#27AE60", "topColor2": "#FFFFFF", "pattern": "none", "build": 0, "headwear": "none", "headwearColor": "#C0392B", "earrings": "none", "earringColor": "#E8B923", "neckwear": "none", "neckwearColor": "#E74C3C", "prop": "none", "badgeColor": "#27AE60"}
+    }
+  },
+  "dialogues": {
+    "phoneCall": {
+      "contact": "Papa",
+      "incoming": "Appel entrant…",
+      "accept": "Décrocher",
+      "decline": "Refuser",
+      "callsBack": "Il rappelle !",
+      "via": "📞 Au téléphone",
+      "lines": [
+        {
+          "speaker": "parent_1",
+          "location": "maurepas",
+          "text": "Allô Christophe ? C'est papa. Tu ne vas pas tarder à prendre la route, là ?"
+        },
+        {
+          "speaker": "christophe",
+          "location": "maurepas",
+          "text": "Moteur allumé, ceinture bouclée. On part dans deux minutes."
+        },
+        {
+          "speaker": "parent_1",
+          "location": "maurepas",
+          "text": "Bon. Alors surtout, fais bien attention aux RADARS !"
+        },
+        {
+          "speaker": "christophe",
+          "location": "maurepas",
+          "text": "Oui papa. Comme à chaque fois, papa. Bisous !"
+        }
+      ]
+    },
+    "tutorialStart": [
+      {
+        "speaker": "wife",
+        "location": "maurepas",
+        "text": "Les bagages sont prêts à Maurepas ! Tu as bien vérifié que tout est rangé au millimètre dans l'Alpine ?"
+      },
+      {
+        "speaker": "christophe",
+        "location": "maurepas",
+        "text": "Mode hybride activé, Télépéage clipsé. Direction la N10, l'A11 et l'Ouest avant que les Parisiens ne bouchent tout !"
+      }
+    ],
+    "departureTease": [
+      {
+        "speaker": "kid_2",
+        "location": "maurepas",
+        "text": "Et Papa… le GPS annonce 4 h 12 jusqu'à Saint-Hilaire. Laisse-moi deviner : toi, tu vises 3 h 50 ?"
+      },
+      {
+        "speaker": "christophe",
+        "location": "maurepas",
+        "text": "3 h 48. Ceinture, rétros… c'est parti !"
+      }
+    ],
+    "choletIntro": [
+      {
+        "speaker": "parent_2",
+        "location": "cholet",
+        "text": "Christophe ! Enfin arrivés à Cholet ! Avant le café, tu peux nous aider à trier le bazar qu'on a sorti ?"
+      },
+      {
+        "speaker": "christophe",
+        "location": "cholet",
+        "text": "Évidemment. Et je rappelle pour la forme que Cholet c'est le 49, pas le 85. On reste carré."
+      }
+    ],
+    "choletSuccess": {
+      "speaker": "parent_1",
+      "location": "cholet",
+      "text": "C'est tellement bien classé qu'on n'ose plus rien déplacer. Du travail de pro !"
+    },
+    "choletAverage": {
+      "speaker": "parent_1",
+      "location": "cholet",
+      "text": "Bon, tout tient dans les bacs... même si une chaussette s'est perdue côté garage !"
+    },
+    "mallievreIntro": [
+      {
+        "speaker": "brother",
+        "location": "mallievre",
+        "text": "AU SECOURS CHRISTOPHE ! Le Festival de Poupet commence dans 1 semaine et j'ai cassé le fichier Excel des 1 000 bénévoles et du budget !"
+      },
+      {
+        "speaker": "christophe",
+        "location": "mallievre",
+        "text": "Lâche cette souris immédiatement. Respire. J'arrive avec mes raccourcis clavier sauver la Vallée de Poupet."
+      }
+    ],
+    "mallievreSuccess": {
+      "speaker": "brother",
+      "location": "mallievre",
+      "text": "Théâtre de Verdure, Clairière du Bois Chabot et budget : tout est au vert ! Tu as ton pass VIP à vie !"
+    },
+    "mallievreAverage": {
+      "speaker": "brother",
+      "location": "mallievre",
+      "text": "Les bénévoles sont tous affectés... par contre on a peut-être commandé 400 brioches en trop."
+    },
+    "jardArrivalFlashNews": {
+      "headline": "FLASH INFO — ÉDITION SPÉCIALE",
+      "banner": "CHUTE DE NEIGE HISTORIQUE EN VENDÉE",
+      "channel": "VENDÉE 85 INFO",
+      "live": "EN DIRECT",
+      "message": "Routes paralysées entre Jard-sur-Mer et Saint-Hilaire. Les chasse-neige ne savent pas où se trouve la Vendée. Il est impossible de rouler.",
+      "ticker": "CHUTE DE NEIGE HISTORIQUE EN VENDÉE • PREMIÈRE DANS L'HISTOIRE DU 85 • ROUTES BLOQUÉES ENTRE JARD-SUR-MER ET SAINT-HILAIRE",
+      "speaker": "christophe",
+      "location": "jard",
+      "text": "L'appartement de Jard-sur-Mer est enseveli ! Impossible de sortir l'Alpine... Ça tombe bien, j'avais gardé mes skis dans le coffre !"
+    },
+    "skiIntro": [
+      {
+        "speaker": "kid_1",
+        "location": "jard",
+        "text": "On s'est postés tous les trois en relais sur le parcours ! Passe nos portes pour foncer jusqu'à la maison à Saint-Hilaire !"
+      },
+      {
+        "speaker": "kid_3",
+        "location": "jard",
+        "text": "Et Papa… c'est le moment. Celui qu'on attend tous depuis Maurepas : TOUT SCHUSS !"
+      },
+      {
+        "speaker": "christophe",
+        "location": "jard",
+        "text": "Enfin ! Je croyais que vous ne le diriez jamais. Tenez-vous bien, j'arrive !"
+      }
+    ],
+    "finaleVictory": [
+      {
+        "speaker": "wife",
+        "location": "sainthilaire",
+        "text": "Record battu entre Maurepas, Cholet, Mallièvre, Jard-sur-Mer et Saint-Hilaire ! Le chocolat chaud t'attend !"
+      },
+      {
+        "speaker": "christophe",
+        "location": "sainthilaire",
+        "text": "Maintenant, qui veut voir mon petit tableau croisé dynamique du classement familial ?"
+      }
+    ]
+  },
+  "minigameTriExpress": {
+    "title": "TRI EXPRESS",
+    "scoreLabel": "Tri Express (Cholet)",
+    "duration": 35,
+    "pointsPerSort": 80,
+    "maxCombo": 5,
+    "errorPenalty": 20,
+    "successThreshold": 700,
+    "comboEvery": 2,
+    "comboBonus": 25,
+    "comboText": "COMBO",
+    "summary": "{n} objets rangés · {e} erreur(s)",
+    "summaryScore": "Score : {s}",
+    "infoLine": "{label} = {french}",
+    "wrongInfo": "Ça va dans : {bin}",
+    "infoDuration": 1.6,
+    "hintDelay": 2.5,
+    "hintFormat": "({french})",
+    "goalLabel": "/ {s}",
+    "verdictGood": "Objectif atteint !",
+    "verdictOk": "Pas mal ! Objectif : {s}",
+    "bins": [
+      { "id": "cuisine", "label": "Cuisine", "color": "#E67E22", "icon": "🍳" },
+      { "id": "garage", "label": "Garage", "color": "#7F8C8D", "icon": "🔧" },
+      { "id": "ski", "label": "Valise", "color": "#3498DB", "icon": "🧳" },
+      { "id": "alpine", "label": "Lavage Alpine", "color": "#0051FF", "icon": "🚙" }
+    ],
+    "items": [
+      { "label": "Gâche", "french": "brioche", "bin": "cuisine", "icon": "🍞", "gloss": "Tressée à la main, évidemment !", "confidence": "attested" },
+      { "label": "Fion", "french": "flan", "bin": "cuisine", "icon": "🍮", "gloss": "Et pas de blague, merci !", "confidence": "attested" },
+      { "label": "Mojhettes", "french": "mogettes", "bin": "cuisine", "icon": "🥣", "gloss": "Le carburant officiel du 85 !", "confidence": "probable" },
+      { "label": "Bérouette", "french": "brouette", "bin": "garage", "icon": "🛒", "iconDraw": "wheelbarrow", "gloss": "La Ferrari du jardin !", "confidence": "attested" },
+      { "label": "Pigouille", "french": "perche de barque", "bin": "garage", "icon": "🛶", "gloss": "Le moteur hybride du marais !", "confidence": "attested" },
+      { "label": "Ponne", "french": "pot à lessive", "bin": "alpine", "icon": "🏺", "gloss": "La machine à laver de mémé !", "confidence": "attested" },
+      { "label": "Câline", "french": "coiffe", "bin": "ski", "icon": "👒", "gloss": "Le bonnet du dimanche de mémé !", "confidence": "attested" },
+      { "label": "Mantea", "french": "manteau", "bin": "ski", "icon": "🧥", "gloss": "La doudoune version marais !", "confidence": "probable" },
+      { "label": "Pochon", "french": "sac", "bin": "ski", "icon": "🎒", "gloss": "Pour les mogettes du goûter !", "confidence": "probable" },
+      { "label": "Seille", "french": "seau", "bin": "alpine", "icon": "🪣", "gloss": "Une seille d'eau pour l'Alpine !", "confidence": "probable" },
+      { "label": "Patte", "french": "chiffon", "bin": "alpine", "icon": "🧽", "gloss": "Un coup de patte, et ça brille !", "confidence": "probable" },
+      { "label": "Devantea", "french": "tablier", "bin": "cuisine", "icon": "🥼", "iconDraw": "apron", "gloss": "Indispensable pour la gâche !", "confidence": "probable" }
+    ]
+  },
+  "minigameExcelPoupet": {
+    "title": "EXCEL PANIC",
+    "subtitle": "Festival de Poupet — Saint-Malô-du-Bois",
+    "scoreLabel": "Excel Poupet (Mallièvre)",
+    "duration": 25,
+    "sheetTitle": "Planning_Poupet_FINAL_v42_DEF.xlsx",
+    "columns": ["Bénévole", "Site", "Poste", "Budget (€)"],
+    "rowsSample": [
+      ["Équipe Nord", "Théâtre Verdure", "Bar", "1200"],
+      ["Équipe Sud", "Clairière", "Billetterie", "2450"],
+      ["Team Mallièvre", "Parking", "Accueil", "800"],
+      ["Volontaires 85", "Poupet Déraille", "Sécurité", "3100"],
+      ["Staff Logistique", "Backstage", "Catering", "1950"]
+    ],
+    "errors": ["#REF!", "#VALEUR!", "#DIV/0!", "#NOM?", "DOUBLON"],
+    "quickActions": [
+      "=SOMME(D2:D6)",
+      "TRIER : THÉÂTRE / CLAIRIÈRE",
+      "RECHERCHEV(BÉNÉVOLE)",
+      "ACTIVER POUPET DÉRAILLE",
+      "IMPRIMER 300 BRACELETS"
+    ],
+    "quickActionTitle": "MACRO EXPRESS !",
+    "quickActionTap": "👆 Tape vite : +{pts}",
+    "quickActionSuccess": "MACRO RÉUSSIE !",
+    "quickActionMiss": "Trop tard !",
+    "quickActionInterval": 6,
+    "quickActionFirst": 8,
+    "quickActionWindow": 3.5,
+    "fixPoints": 80,
+    "quickActionPoints": 250,
+    "validCellPenalty": 30,
+    "maxCombo": 5,
+    "successThreshold": 1600,
+    "goalLabel": "🎯 Objectif : {pts} points",
+    "goalReached": "OBJECTIF ATTEINT !",
+    "goalMissed": "Presque ! (objectif : {pts})",
+    "feedbackFix": ["Corrigé !", "Ctrl+Z inutile !", "Formule OK", "Cellule sauvée"],
+    "feedbackQuick": ["MACRO EXPRESS !", "Raccourci de pro !", "TCD validé !"],
+    "feedbackBad": ["Elle était juste !", "Touche pas, elle est bonne !", "Cellule valide !"],
+    "feedbackMiss": ["Le patron soupire…", "On fera ça à la main…", "Ctrl+Z ? Ah non."],
+    "comboMaxLabel": "COMBO MAX !",
+    "comboSubLabel": "Combo ×{mult}",
+    "hudTime": "Temps",
+    "rules": {
+      "heading": "Comment on joue ?",
+      "fix": "Cellule rouge ? Tape-la !",
+      "fixNote": "Enchaîne pour le combo",
+      "valid": "Cellule juste : touche pas !",
+      "validNote": "Sinon le combo saute",
+      "macro": "Alerte jaune : tape vite !",
+      "macroNote": "Elle répare toute la feuille",
+      "macroChip": "MACRO",
+      "start": "Touche pour commencer"
+    },
+    "statusBar": "Prêt — Calcul : Automatique",
+    "statusSumLabel": "Somme",
+    "ribbonTabs": ["Fichier", "Accueil", "Insertion", "Formules", "Données"],
+    "sheetTabs": ["Bénévoles", "Budget", "Poupet Déraille"],
+    "formulaFx": "fx",
+    "keyboardHint": "Clavier : flèches + Espace (Espace = alerte jaune en priorité)",
+    "comboStep": 0.2,
+    "spawnIntervalStart": 2.0,
+    "spawnIntervalEnd": 1.0,
+    "maxBrokenStart": 3,
+    "maxBrokenEnd": 5,
+    "spreadDelay": 4.5
+  },
+  "skiRelay": {
+    "title": "SLALOM RELAIS",
+    "scoreLabel": "Slalom Relais (Jard → Saint-Hilaire)",
+    "relayBonusLabel": "Bonus Enfants",
+    "duration": 30,
+    "sectorDuration": 10,
+    "relayKids": ["kid_1", "kid_2", "kid_3"],
+    "relayPoints": 400,
+    "perfectBonus": 200,
+    "gatePoints": 60,
+    "flakePoints": 10,
+    "relayValidated": "RELAIS VALIDÉ !",
+    "relayMissed": "Relais manqué…",
+    "gateMissed": "Porte ratée",
+    "crashText": "Gamelle !",
+    "cleanGate": "PILE !",
+    "controlsHint": [
+      "Maintiens à gauche ou à droite pour tourner",
+      "Passe dans les portes, saute sur les dunes enneigées"
+    ],
+    "airHintTitle": "EN L'AIR !",
+    "airHint": "Maintiens ◀ ou ▶ : vrille · Tape : grab",
+    "tricks": {
+      "straight": { "name": "Saut de dune", "points": 20 },
+      "grab": { "name": "Grab de la Gâche", "short": "Grab", "points": 60 },
+      "spins": [
+        { "name": "360 Vendéen", "points": 120 },
+        { "name": "720 du Poupet", "points": 280 },
+        { "name": "1080 Mogette Céleste", "points": 500 }
+      ],
+      "join": " + ",
+      "points": "+{n}",
+      "pointsX2": "+{n} (figures ×2 grâce à {kid})"
+    },
+    "tumbleTexts": [
+      "Réception façon mogette !",
+      "Planté comme un parasol !",
+      "Atterrissage en brioche écrasée !",
+      "Le 360 s'est arrêté à 270…"
+    ],
+    "tumbleSub": "Relâche plus tôt pour atterrir droit",
+    "handoff": {
+      "hint": "Tape quand le cercle se referme !",
+      "now": "TAPE !",
+      "perfect": "PARFAIT !",
+      "good": "BIEN ATTRAPÉ !",
+      "late": "Raté…",
+      "plain": "Thermos pas attrapé, pas de bonus",
+      "missedSub": "Passe sous l'arche la prochaine fois !"
+    },
+    "perks": [
+      { "id": "magnet", "title": "THERMOS DE {kid} !", "text": "Chocolat chaud : les flocons foncent sur toi", "chip": "AIMANT À FLOCONS" },
+      { "id": "tricks", "title": "THERMOS DE {kid} !", "text": "Chocolat chaud : figures ×2 jusqu'au relais", "chip": "FIGURES ×2" },
+      { "id": "finish", "title": "THERMOS DE {kid} !", "text": "Arrivée en fanfare : bonus à la ligne", "chip": "ARRIVÉE +300" }
+    ],
+    "finishPerkPoints": 300,
+    "finishPerkText": "Thermos de {kid} : +{n}",
+    "sectors": [
+      { "name": "Plage de Jard sous la neige", "obstacles": ["parasol", "bonhomme", "congere"], "rampObstacle": "parasol", "beats": ["gate", "ramp", "gate", "fork", "gate", "ramp"] },
+      { "name": "Camping des Mouettes", "obstacles": ["camping_car_neige", "bonhomme", "congere"], "rampObstacle": "congere", "beats": ["gate", "chicane", "ramp", "gate", "fork", "gate"] },
+      { "name": "Pinède de Saint-Hilaire", "obstacles": ["sapin", "sapin", "bonhomme"], "rampObstacle": "bonhomme", "beats": ["ramp", "gate", "fork", "gate", "ramp", "gate"] }
+    ],
+    "obstacles": [
+      { "id": "parasol", "label": "Parasol enseveli" },
+      { "id": "camping_car_neige", "label": "Camping-car enneigé" },
+      { "id": "sapin", "label": "Sapin" },
+      { "id": "bonhomme", "label": "Bonhomme de neige" },
+      { "id": "congere", "label": "Congère" }
+    ],
+    "finishLabel": "ARRIVÉE — SAINT-HILAIRE",
+    "finishFamily": ["wife", "parent_1", "parent_2", "brother", "kid_1", "kid_2", "kid_3"],
+    "arrivalText": "BIENVENUE À LA MAISON !",
+    "tuning": {
+      "baseSpeed": 410,
+      "boostSpeed": 220,
+      "landBoost": 110,
+      "maxHeading": 0.8,
+      "steerRate": 4.5,
+      "gateWidth": 150,
+      "relayWidth": 250,
+      "rampWidth": 124,
+      "crashTime": 0.6,
+      "tumbleTime": 0.7,
+      "cleanBonus": 30,
+      "outroTime": 2.6,
+      "slowJumps": 2,
+      "firstJumpsSlow": 0.5,
+      "airInputCutoff": 0.45,
+      "airTime": 1.25,
+      "jumpHeight": 70,
+      "spinRate": 2.1,
+      "holdDelay": 0.17,
+      "commitAngle": 0.9,
+      "landTolerance": 0.4,
+      "grabTime": 0.4,
+      "perfectWindow": 0.07,
+      "goodWindow": 0.17,
+      "ringTime": 1.3,
+      "approachSlow": 0.6,
+      "magnetRadius": 150
+    }
+  },
+  "roadEvents": [
+    { "id": "voiture", "phase": "all", "kind": "obstacle", "label": "Voiture", "toast": "" },
+    { "id": "suv_paris", "phase": "tutorial", "kind": "obstacle", "label": "SUV parisien", "toast": "Clignotant en option, GPS en panique !", "effect": "Change de voie sans prévenir" },
+    { "id": "peage", "phase": "tutorial", "kind": "barrier", "label": "Péage", "toast": "Bip ! Le Télépéage, c'est la classe", "effect": "Voie orange = +100 pts" },
+    { "id": "borne", "phase": "all", "kind": "battery", "label": "Borne de Trémentines", "short": "Borne", "toast": "Des électrons 100 % choletais !", "effect": "+40 % batterie", "battery": 40 },
+    { "id": "tracteur", "phase": "bocage", "kind": "obstacle", "label": "Tracteur vendéen", "toast": "Il rentre le foin, il a tout son temps", "effect": "Roule au pas : double-le" },
+    { "id": "camping_car", "phase": "bocage", "kind": "obstacle", "label": "Camping-car", "toast": "Direction les Sables, à 60 km/h", "effect": "Très long : anticipe !" },
+    { "id": "rond_point", "phase": "bocage", "kind": "narrowing", "label": "Rond-point du 85", "toast": "Le 42e en 10 km… c'est la Vendée !", "effect": "Voie fermée : décale-toi" },
+    { "id": "brioche", "phase": "all", "kind": "bonus", "label": "Brioche vendéenne", "short": "Brioche", "toast": "Tressée main !", "effect": "+150 pts", "points": 150 },
+    { "id": "prefou", "phase": "all", "kind": "bonus", "label": "Préfou à l'ail", "short": "Préfou", "toast": "Haleine d'ail : tout le monde s'écarte !", "effect": "+200 pts & route dégagée", "points": 200 },
+    { "id": "mogettes", "phase": "all", "kind": "bonus", "label": "Bol de mogettes", "short": "Mogettes", "toast": "Mijotées par mémé, ça carbure !", "effect": "+150 pts & +25 % batterie", "points": 150, "battery": 25 },
+    { "id": "trouspinette", "phase": "coast", "kind": "malus", "label": "Trouspinette", "short": "Trouspinette", "toast": "Maison… et un poil trop dosée !", "effect": "Vision trouble 4 s" },
+    { "id": "mouette", "phase": "coast", "kind": "diver", "label": "Mouette de Jard", "toast": "Elle a repéré tes chouquettes !", "effect": "Quitte l'ombre rouge !" },
+    { "id": "maree", "phase": "coast", "kind": "flood", "label": "Marée haute", "toast": "Coefficient 115 : sortez les bottes !", "effect": "Voie inondée : évite-la" },
+    { "id": "dos_dane", "phase": "all", "kind": "bump", "label": "Dos d'âne vicieux", "short": "Dos d'âne", "toast": "Pas les jantes de 20 pouces !", "effect": "-50 pts" }
+  ],
+  "roadToasts": {
+    "radar": {"radarTitle": "Radar droit devant", "radarText": "Pas de mode E-Tech sous le radar !", "radarSub": "Guy t'avait prévenu", "radarOk": "Radar passé en règle", "radarOkText": "Guy est fier de toi", "radarPoints": 85, "radarFlash": "FLASHÉ !", "radarFlashText": "Souris, c'est pour l'album photo", "radarFlashSub": "Guy l'avait bien dit…"},
+    "crash": "Aïe la carrosserie !",
+    "carRepairedTitle": "Garage de la Tranche",
+    "carRepaired": "Carrosserie remise à neuf (-300)",
+    "sportOn": "⚡ 100 % ÉLECTRIQUE !",
+    "sportReadyTitle": "Batterie E-Tech pleine",
+    "sportReady": "Touche ⚡ MODE E-TECH (ou Espace / ↑) !",
+    "newItem": "NOUVEAU !",
+    "tapToContinue": "Touche pour continuer",
+    "hips": "Hips !",
+    "hudDrunk": "Hips",
+    "arrival": "Arrivée à",
+    "arrivalScore": "+{n} pts"
+  },
+  "etech": {
+    "batteryLabel": "Batterie E-Tech",
+    "stateEngine": "Moteur essence",
+    "stateRegen": "Récupération d'énergie",
+    "stateElectric": "⚡ 100 % ÉLECTRIQUE",
+    "stateFull": "Batterie pleine !",
+    "engineOff": "OFF",
+    "regenPopup": "Récupération d'énergie"
+  },
+  "roadTutorial": {
+    "handIcon": "👆",
+    "tapToContinue": "Touche l'écran pour continuer",
+    "bravo": "Bravo !",
+    "oops": "Pas grave, on recommence !",
+    "closer": "Reste juste à côté, on recommence !",
+    "steps": {
+      "welcome": { "title": "Leçon de conduite", "text": "Avant Cholet, une petite leçon en douceur.", "sub": "Pas de stress : le jeu t'attend à chaque étape." },
+      "right": { "text": "Tape à DROITE de l'écran pour changer de voie" },
+      "left": { "text": "Maintenant, tape à GAUCHE de l'écran" },
+      "avoidInfo": { "title": "Les voitures", "text": "Une voiture arrive devant toi : change de voie pour l'éviter.", "sub": "Pendant la leçon, aucune pénalité." },
+      "avoid": { "text": "Évite la voiture !" },
+      "regenInfo": { "title": "Récupération d'énergie", "text": "Frôle une voiture sans la toucher : ça recharge la batterie !", "sub": "Regarde la flèche verte en haut : les roues renvoient l'énergie vers la batterie." },
+      "regen": { "text": "Reste dans ta voie : frôle la voiture d'à côté" },
+      "etech": { "title": "Batterie pleine !", "text": "Touche le bouton ⚡ MODE E-TECH", "sub": "(ou la touche Espace)" },
+      "etechInfo": { "title": "Mode E-Tech", "text": "Moteur essence coupé : 100 % électrique !", "sub": "Silence et puissance : rien ne t'arrête pendant quelques secondes. Ça vide la batterie." },
+      "go": { "title": "Leçon terminée", "text": "C'est parti pour Cholet !", "sub": "{s} secondes de route, péage compris." }
+    }
+  },
+  "familyPhoto": {
+    "_comment": "FINALE « PHOTO DE FAMILLE » (après le ski, avant le score). À PERSONNALISER PAR LA FAMILLE : remplacez le texte de 'message' (un paragraphe court par ligne du tableau, 3 ou 4 paragraphes maximum pour tenir sur un petit téléphone). 'title', 'caption' et 'signature' sont aussi modifiables.",
+    "setupKicker": "Saint-Hilaire, le soir de Noël",
+    "setupTitle": "Tout le monde se met en place !",
+    "readyHint": "Touche l'écran pour prendre la photo 📸",
+    "heroBadge": "Le Héros",
+    "smile": "Souriez !",
+    "countdown": [
+      "3…",
+      "2…",
+      "1…"
+    ],
+    "click": "Clic !",
+    "caption": "Noël 2026 — Mission accomplie, Christophe !",
+    "photoHint": "Touche l'écran : un message t'attend ▶",
+    "title": "Joyeux Noël Christophe !",
+    "message": [
+      "De Maurepas à Jard-sur-Mer, tu as mené l'Alpine à bon port — en hybride, s'il te plaît. La planète et la batterie te disent merci !",
+      "Au passage, tu as trié le garage de Guy et Paulette (même les objets dont personne ne connaissait le nom), sauvé l'Excel du Poupet de Jean-Philippe et trouvé de la neige en Vendée. Personne n'y croyait !",
+      "Ce petit jeu, on l'a fabriqué en cachette, rien que pour toi, pour te dire combien on t'aime et combien on est fiers de toi.",
+      "Maintenant, pose le téléphone : un bisou de chacun de nous t'attend. Joyeux Noël !"
+    ],
+    "signature": "— Odile, Lucile, Henri, Adrien, Guy, Paulette & Jean-Philippe",
+    "button": "Voir mon score"
+  },
+  "ranks": [
+    { "min": 0, "title": "Touriste égaré sur la N10" },
+    { "min": 4000, "title": "Amateur de #VALEUR! et de chasse-neige" },
+    { "min": 6500, "title": "Pilote Certifié Maurepas–Cholet–85" },
+    { "min": 9000, "title": "Sauveur Officiel du Festival de Poupet" },
+    { "min": 11500, "title": "Légende de l'Alpine, Dieu du TCD & Roi des Dunes Enneigées" }
+  ]
+}
