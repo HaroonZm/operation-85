@@ -475,7 +475,7 @@ export function skiRelayScene(app, done) {
       const pts = GATE_PTS + (clean ? T.cleanBonus : 0);
       score += pts;
       sfx('gate', { level: clean ? 3 : 1 });
-      popup(clean ? `${C.cleanGate} +${pts}` : `+${pts}`, clamp(obj.x, 80, W - 80), sy - 26, clean ? YELLOW : '#FFFFFF', clean ? 24 : 22);
+      popup(`+${pts}`, clamp(obj.x, 80, W - 80), sy - 26, clean ? YELLOW : '#FFFFFF', clean ? 24 : 22);
       burst(obj.x - obj.hw, obj.y, 6, [obj.color, '#FFFFFF'], 160, 4);
       burst(obj.x + obj.hw, obj.y, 6, [obj.color, '#FFFFFF'], 160, 4);
     } else {
@@ -568,7 +568,7 @@ export function skiRelayScene(app, done) {
     if (!name) {
       const p = TR.straight?.points ?? 20;
       score += p;
-      popup(`${TR.straight?.name ?? ''} +${p}`, clamp(x, 110, W - 110), skierScreenY() - 30, '#FFFFFF', 20);
+      popup(`+${p}`, clamp(x, 110, W - 110), skierScreenY() - 30, '#FFFFFF', 20);
       return;
     }
     const x2 = perk?.id === 'tricks';
@@ -577,8 +577,7 @@ export function skiRelayScene(app, done) {
     boost = Math.max(boost, T.landBoost);
     sfx(turns >= 2 || (turns >= 1 && grabDone) ? 'combo' : 'bonus', { level: 1 + turns + (grabDone ? 1 : 0) });
     app.vibrate(40);
-    const sub = x2 ? fmt(TR.pointsX2 ?? '+{n} (×2)', { n: pts, kid: kids[perkK]?.name ?? '' }) : fmt(TR.points ?? '+{n}', { n: pts });
-    say(name, sub, { color: turns >= 2 ? YELLOW : '#FFFFFF', dur: 1.2, prio: 2 });
+    popup(`+${pts}`, clamp(x, 80, W - 80), skierScreenY() - 40, YELLOW, 32);
     burst(x, dist, 14, CONFETTI, 240, 4);
   }
 
@@ -604,12 +603,11 @@ export function skiRelayScene(app, done) {
   function resolveRelay(o) {
     o.done = true;
     const k = o.k;
-    const kid = kids[k];
     perk = null; perkK = -1;
     if (!o.inside) {
       relayState[k] = -1;
       sfx('miss');
-      say(C.relayMissed, H_TXT.missedSub || '', { color: '#FFB3AB', dur: 1.4, prio: 3, low: true });
+      say(C.relayMissed, '', { color: '#FFB3AB', dur: 1.4, prio: 3, low: true });
     } else {
       o.hit = true;
       relaysHit++;
@@ -623,12 +621,10 @@ export function skiRelayScene(app, done) {
       sfx('relay', { grade });
       app.vibrate(90);
       burst(o.x, o.y, grade === 3 ? 40 : 26, CONFETTI, 340, 5);
-      const gradeTxt = grade === 3 ? H_TXT.perfect : grade === 2 ? H_TXT.good : H_TXT.plain;
-      say(C.relayValidated, `${gradeTxt ?? ''} +${pts}`, { color: YELLOW, dur: 1.3, prio: 3, low: true });
+      popup(`+${pts}`, clamp(x, 80, W - 80), skierScreenY() - 40, YELLOW, 34);
       if (grade >= 2 && perks[k]) {
         perk = perks[k]; perkK = k; perkT = -0.55;   // chip pops when the flying thermos lands in it
         thermosFly.on = true; thermosFly.t = 0; thermosFly.x0 = o.kx; thermosFly.y0 = o.y - 38;
-        say(fmt(perks[k].title, { kid: kid?.name ?? '' }), perks[k].text, { color: kidColor(k), dur: 1.8, prio: 2, queue: true, ttl: 2.5, low: true });
       }
     }
     sectorIndex = Math.min(sectorIndex + 1, kids.length);
@@ -640,14 +636,13 @@ export function skiRelayScene(app, done) {
     finishObj.done = true;
     air = false; spin = 0; grabT = 0;
     decel = Math.max(200, (speed * speed) / (2 * 150));   // stop ~150 px past the line
-    let sub = '';
     if (perk?.id === 'finish') {
       const p = C.finishPerkPoints ?? 300;
       score += p;
-      sub = fmt(C.finishPerkText ?? '+{n}', { n: p, kid: kids[perkK]?.name ?? '' });
+      popup(`+${p}`, W / 2, skierScreenY() - 40, YELLOW, 34);
     }
     bannerQueue.length = 0;
-    say(C.arrivalText || C.finishLabel, sub, { color: '#FFFFFF', dur: T.outroTime + 1, prio: 9 });
+    banner.on = false;
     flash = 0.8;
     sfx('victory');
     app.sfx?.skiLoop?.stop?.();

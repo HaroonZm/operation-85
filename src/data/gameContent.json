@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "OPÉRATION 85 : MISSION CHRISTOPHE",
-    "subtitle": "De Maurepas à Saint-Hilaire, un Noël pas comme les autres",
+    "subtitle": "De Maurepas à Saint-Hilaire",
     "homeArrivalLabel": "Saint-Hilaire",
     "kicker": "🎄 Le Secret Santa de la famille 🎁",
     "version": "2.0.0"
@@ -260,21 +260,21 @@
       "id": "kid_1",
       "name": "Lucile",
       "role": "Équipe Maurepas",
-      "relayLine": "Allez Papa, plante le bâton !",
+      "relayLine": "",
       "avatar": {"v": 2, "skin": "#F4CCA8", "faceShape": "narrow", "faceWidth": 0.5, "jaw": -0.5, "chin": 2, "chinDetail": "none", "cheeks": "soft", "freckles": "none", "mole": "none", "dimples": false, "wrinkles": 0, "eyeBags": 0, "earSize": 0, "earsOut": false, "eyeShape": "upturned", "eyeSize": 0, "eyeSpacing": 0, "eyeHeight": 0, "eyeColor": "#111111", "lashes": 2, "eyeshadow": "none", "browShape": "arched", "browThickness": 0, "browHeight": 0, "browColor": "auto", "noseShape": "soft", "noseSize": 0, "mouthShape": "soft", "mouthWidth": 0, "mouthHeight": 0, "lips": "none", "hairTop": "pulled", "hairLength": "long_wavy", "fringe": "none", "hairFlip": false, "hairVolume": 0, "earsVisible": false, "hairColor": "#4A2E1F", "hairEffect": "none", "hairColor2": "#D9DCE0", "beard": "none", "beardColor": "auto", "glasses": "none", "glassesColor": "#3B2A20", "glassesThickness": 0, "glassesSize": 0, "glassesLow": 0, "lens": "clear", "top": "vneck", "topColor": "#1fdcb6", "topColor2": "#FFFFFF", "pattern": "none", "build": 0, "headwear": "sunglasses_up", "headwearColor": "#1C1C1E", "earrings": "none", "earringColor": "#E8B923", "neckwear": "none", "neckwearColor": "#E74C3C", "prop": "none", "badgeColor": "#2980B9"}
     },
     "kid_2": {
       "id": "kid_2",
       "name": "Henri",
       "role": "Équipe Maurepas",
-      "relayLine": "TOUT SCHUSS, Papa !",
+      "relayLine": "",
       "avatar": {"v": 2, "skin": "#F4CCA8", "faceShape": "long", "faceWidth": -0.5, "jaw": -1.5, "chin": -3, "chinDetail": "round", "cheeks": "none", "freckles": "none", "mole": "none", "dimples": false, "wrinkles": 0, "eyeBags": 0, "earSize": -1, "earsOut": false, "eyeShape": "happy", "eyeSize": 0, "eyeSpacing": 0, "eyeHeight": 0, "eyeColor": "#111111", "lashes": 0, "eyeshadow": "none", "browShape": "soft", "browThickness": 0, "browHeight": 0, "browColor": "auto", "noseShape": "straight", "noseSize": 0, "mouthShape": "smirk", "mouthWidth": 0, "mouthHeight": 0, "lips": "none", "hairTop": "crop", "hairLength": "none", "fringe": "none", "hairFlip": false, "hairVolume": 0, "earsVisible": true, "hairColor": "#2E1F18", "hairEffect": "none", "hairColor2": "#D9DCE0", "beard": "none", "beardColor": "auto", "glasses": "none", "glassesColor": "#2B2B2B", "glassesThickness": 0, "glassesSize": 0, "glassesLow": 0, "lens": "clear", "top": "sweater", "topColor": "#E67E22", "topColor2": "#FFFFFF", "pattern": "none", "build": 0, "headwear": "none", "headwearColor": "#C0392B", "earrings": "none", "earringColor": "#E8B923", "neckwear": "none", "neckwearColor": "#E74C3C", "prop": "none", "badgeColor": "#E67E22"}
     },
     "kid_3": {
       "id": "kid_3",
       "name": "Adrien",
       "role": "Équipe Maurepas",
-      "relayLine": "Dernier virage, Saint-Hilaire en vue !",
+      "relayLine": "",
       "avatar": {"v": 2, "skin": "#F1C6A4", "faceShape": "oval", "faceWidth": -1.5, "jaw": 0, "chin": 0, "chinDetail": "none", "cheeks": "none", "freckles": "none", "mole": "none", "dimples": false, "wrinkles": 0, "eyeBags": 0, "earSize": 0, "earsOut": false, "eyeShape": "wink", "eyeSize": 0, "eyeSpacing": 0, "eyeHeight": 0, "eyeColor": "#111111", "lashes": 0, "eyeshadow": "none", "browShape": "soft", "browThickness": 0, "browHeight": 0, "browColor": "auto", "noseShape": "straight", "noseSize": 0, "mouthShape": "smirk", "mouthWidth": 0, "mouthHeight": 0, "lips": "none", "hairTop": "spiky", "hairLength": "none", "fringe": "none", "hairFlip": false, "hairVolume": 0, "earsVisible": true, "hairColor": "#4A3A32", "hairEffect": "none", "hairColor2": "#17120F", "beard": "goatee", "beardColor": "auto", "glasses": "none", "glassesColor": "#2B2B2B", "glassesThickness": 0, "glassesSize": 0, "glassesLow": 0, "lens": "clear", "top": "hoodie", "topColor": "#27AE60", "topColor2": "#FFFFFF", "pattern": "none", "build": 0, "headwear": "none", "headwearColor": "#C0392B", "earrings": "none", "earringColor": "#E8B923", "neckwear": "none", "neckwearColor": "#E74C3C", "prop": "none", "badgeColor": "#27AE60"}
     }
   },
@@ -446,18 +446,18 @@
       { "id": "alpine", "label": "Lavage Alpine", "color": "#0051FF", "icon": "🚙" }
     ],
     "items": [
-      { "label": "Gâche", "french": "brioche", "bin": "cuisine", "icon": "🍞", "gloss": "Tressée à la main, évidemment !", "confidence": "attested" },
-      { "label": "Fion", "french": "flan", "bin": "cuisine", "icon": "🍮", "gloss": "Et pas de blague, merci !", "confidence": "attested" },
-      { "label": "Mojhettes", "french": "mogettes", "bin": "cuisine", "icon": "🥣", "gloss": "Le carburant officiel du 85 !", "confidence": "probable" },
-      { "label": "Bérouette", "french": "brouette", "bin": "garage", "icon": "🛒", "iconDraw": "wheelbarrow", "gloss": "La Ferrari du jardin !", "confidence": "attested" },
-      { "label": "Pigouille", "french": "perche de barque", "bin": "garage", "icon": "🛶", "gloss": "Le moteur hybride du marais !", "confidence": "attested" },
-      { "label": "Ponne", "french": "pot à lessive", "bin": "alpine", "icon": "🏺", "gloss": "La machine à laver de mémé !", "confidence": "attested" },
-      { "label": "Câline", "french": "coiffe", "bin": "ski", "icon": "👒", "gloss": "Le bonnet du dimanche de mémé !", "confidence": "attested" },
-      { "label": "Mantea", "french": "manteau", "bin": "ski", "icon": "🧥", "gloss": "La doudoune version marais !", "confidence": "probable" },
-      { "label": "Pochon", "french": "sac", "bin": "ski", "icon": "🎒", "gloss": "Pour les mogettes du goûter !", "confidence": "probable" },
-      { "label": "Seille", "french": "seau", "bin": "alpine", "icon": "🪣", "gloss": "Une seille d'eau pour l'Alpine !", "confidence": "probable" },
-      { "label": "Patte", "french": "chiffon", "bin": "alpine", "icon": "🧽", "gloss": "Un coup de patte, et ça brille !", "confidence": "probable" },
-      { "label": "Devantea", "french": "tablier", "bin": "cuisine", "icon": "🥼", "iconDraw": "apron", "gloss": "Indispensable pour la gâche !", "confidence": "probable" }
+      { "label": "Gâche", "french": "brioche", "bin": "cuisine", "icon": "🍞", "confidence": "attested" },
+      { "label": "Fion", "french": "flan", "bin": "cuisine", "icon": "🍮", "confidence": "attested" },
+      { "label": "Mojhettes", "french": "mogettes", "bin": "cuisine", "icon": "🥣", "confidence": "probable" },
+      { "label": "Bérouette", "french": "brouette", "bin": "garage", "icon": "🛒", "iconDraw": "wheelbarrow", "confidence": "attested" },
+      { "label": "Pigouille", "french": "perche de barque", "bin": "garage", "icon": "🛶", "confidence": "attested" },
+      { "label": "Ponne", "french": "pot à lessive", "bin": "alpine", "icon": "🏺", "confidence": "attested" },
+      { "label": "Câline", "french": "coiffe", "bin": "ski", "icon": "👒", "confidence": "attested" },
+      { "label": "Mantea", "french": "manteau", "bin": "ski", "icon": "🧥", "confidence": "probable" },
+      { "label": "Pochon", "french": "sac", "bin": "ski", "icon": "🎒", "confidence": "probable" },
+      { "label": "Seille", "french": "seau", "bin": "alpine", "icon": "🪣", "confidence": "probable" },
+      { "label": "Patte", "french": "chiffon", "bin": "alpine", "icon": "🧽", "confidence": "probable" },
+      { "label": "Devantea", "french": "tablier", "bin": "cuisine", "icon": "🥼", "iconDraw": "apron", "confidence": "probable" }
     ]
   },
   "minigameExcelPoupet": {
@@ -484,7 +484,7 @@
     ],
     "quickActionTitle": "MACRO EXPRESS !",
     "quickActionTap": "👆 Tape vite : +{pts}",
-    "quickActionSuccess": "MACRO RÉUSSIE !",
+    "quickActionSuccess": "",
     "quickActionMiss": "Trop tard !",
     "quickActionInterval": 6,
     "quickActionFirst": 8,
@@ -497,12 +497,12 @@
     "goalLabel": "🎯 Objectif : {pts} points",
     "goalReached": "OBJECTIF ATTEINT !",
     "goalMissed": "Presque ! (objectif : {pts})",
-    "feedbackFix": ["Corrigé !", "Ctrl+Z inutile !", "Formule OK", "Cellule sauvée"],
+    "feedbackFix": [],
     "feedbackQuick": ["MACRO EXPRESS !", "Raccourci de pro !", "TCD validé !"],
-    "feedbackBad": ["Elle était juste !", "Touche pas, elle est bonne !", "Cellule valide !"],
-    "feedbackMiss": ["Le patron soupire…", "On fera ça à la main…", "Ctrl+Z ? Ah non."],
-    "comboMaxLabel": "COMBO MAX !",
-    "comboSubLabel": "Combo ×{mult}",
+    "feedbackBad": [],
+    "feedbackMiss": [],
+    "comboMaxLabel": "",
+    "comboSubLabel": "",
     "hudTime": "Temps",
     "rules": {
       "heading": "Comment on joue ?",
@@ -540,16 +540,16 @@
     "gatePoints": 60,
     "flakePoints": 10,
     "relayValidated": "RELAIS VALIDÉ !",
-    "relayMissed": "Relais manqué…",
-    "gateMissed": "Porte ratée",
-    "crashText": "Gamelle !",
-    "cleanGate": "PILE !",
+    "relayMissed": "",
+    "gateMissed": "",
+    "crashText": "",
+    "cleanGate": "",
     "controlsHint": [
       "Maintiens à gauche ou à droite pour tourner",
       "Passe dans les portes, saute sur les dunes enneigées"
     ],
-    "airHintTitle": "EN L'AIR !",
-    "airHint": "Maintiens ◀ ou ▶ : vrille · Tape : grab",
+    "airHintTitle": "Maintiens ◀ ou ▶ pour tourner",
+    "airHint": "",
     "tricks": {
       "straight": { "name": "Saut de dune", "points": 20 },
       "grab": { "name": "Grab de la Gâche", "short": "Grab", "points": 60 },
@@ -562,13 +562,8 @@
       "points": "+{n}",
       "pointsX2": "+{n} (figures ×2 grâce à {kid})"
     },
-    "tumbleTexts": [
-      "Réception façon mogette !",
-      "Planté comme un parasol !",
-      "Atterrissage en brioche écrasée !",
-      "Le 360 s'est arrêté à 270…"
-    ],
-    "tumbleSub": "Relâche plus tôt pour atterrir droit",
+    "tumbleTexts": [],
+    "tumbleSub": "",
     "handoff": {
       "hint": "Tape quand le cercle se referme !",
       "now": "TAPE !",
@@ -599,7 +594,7 @@
     ],
     "finishLabel": "ARRIVÉE — SAINT-HILAIRE",
     "finishFamily": ["wife", "parent_1", "parent_2", "brother", "kid_1", "kid_2", "kid_3"],
-    "arrivalText": "BIENVENUE À LA MAISON !",
+    "arrivalText": "",
     "tuning": {
       "baseSpeed": 410,
       "boostSpeed": 220,
@@ -677,16 +672,16 @@
     "oops": "Pas grave, on recommence !",
     "closer": "Reste juste à côté, on recommence !",
     "steps": {
-      "welcome": { "title": "Leçon de conduite", "text": "Avant Cholet, une petite leçon en douceur.", "sub": "Pas de stress : le jeu t'attend à chaque étape." },
+      "welcome": { "title": "Leçon de conduite", "text": "Avant Cholet, une petite leçon en douceur.", "sub": "" },
       "right": { "text": "Tape à DROITE de l'écran pour changer de voie" },
       "left": { "text": "Maintenant, tape à GAUCHE de l'écran" },
-      "avoidInfo": { "title": "Les voitures", "text": "Une voiture arrive devant toi : change de voie pour l'éviter.", "sub": "Pendant la leçon, aucune pénalité." },
+      "avoidInfo": { "title": "Les voitures", "text": "Une voiture arrive devant toi : change de voie pour l'éviter.", "sub": "" },
       "avoid": { "text": "Évite la voiture !" },
-      "regenInfo": { "title": "Récupération d'énergie", "text": "Frôle une voiture sans la toucher : ça recharge la batterie !", "sub": "Regarde la flèche verte en haut : les roues renvoient l'énergie vers la batterie." },
+      "regenInfo": { "title": "Récupération d'énergie", "text": "Frôle une voiture sans la toucher : ça recharge la batterie !", "sub": "" },
       "regen": { "text": "Reste dans ta voie : frôle la voiture d'à côté" },
-      "etech": { "title": "Batterie pleine !", "text": "Touche le bouton ⚡ MODE E-TECH", "sub": "(ou la touche Espace)" },
-      "etechInfo": { "title": "Mode E-Tech", "text": "Moteur essence coupé : 100 % électrique !", "sub": "Silence et puissance : rien ne t'arrête pendant quelques secondes. Ça vide la batterie." },
-      "go": { "title": "Leçon terminée", "text": "C'est parti pour Cholet !", "sub": "{s} secondes de route, péage compris." }
+      "etech": { "title": "Batterie pleine !", "text": "Touche le bouton ⚡ MODE E-TECH", "sub": "" },
+      "etechInfo": { "title": "Mode E-Tech", "text": "Moteur essence coupé : 100 % électrique !", "sub": "Ça vide la batterie." },
+      "go": { "title": "Leçon terminée", "text": "C'est parti pour Cholet !", "sub": "" }
     }
   },
   "familyPhoto": {

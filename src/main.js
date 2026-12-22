@@ -55,8 +55,6 @@ const STEPS = [
     await howTo('tri');
     const r = await app.runScene(triExpressScene);
     app.state.scores.tri = r?.score ?? 0;
-    const ok = app.state.scores.tri >= content.minigameTriExpress.successThreshold;
-    await say(ok ? D.choletSuccess : D.choletAverage);
   } },
   { id: 'bocage', run: async () => {
     music('road', { phase: 'bocage' });
@@ -71,8 +69,6 @@ const STEPS = [
     await say(D.mallievreIntro);
     const r = await app.runScene(excelPoupetScene);
     app.state.scores.excel = r?.score ?? 0;
-    const ok = app.state.scores.excel >= content.minigameExcelPoupet.successThreshold;
-    await say(ok ? D.mallievreSuccess : D.mallievreAverage);
   } },
   { id: 'coast', run: async () => {
     music('road', { phase: 'coast' });
@@ -98,7 +94,6 @@ const STEPS = [
     app.state.scores.ski = r?.score ?? 0;
     app.state.scores.relays = r?.relayBonus ?? 0;
     app.state.relaysHit = r?.relaysHit ?? 0;
-    await say(D.finaleVictory);
   } },
 ];
 
@@ -140,9 +135,6 @@ async function playRun(startIndex = 0, saved = null) {
   else clearRun();
   for (let i = startIndex; i < STEPS.length; i++) { await STEPS[i].run(); saveRun(i + 1); }
   try { localStorage.setItem('op85_played', '1'); } catch { /* storage blocked */ }   // unlocks "Passer le tutoriel"
-  // the true ending: the family photo + personal message, then the score
-  music('end', { fade: 1.2 });
-  await app.runScene(familyPhotoScene);
   const rows = scoreRows();
   const total = Math.max(0, Math.round(rows.reduce((a, r) => a + r.score, 0)));
   clearRun();

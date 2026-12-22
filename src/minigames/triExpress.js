@@ -171,8 +171,8 @@ export function triExpressScene(app, done) {
     info.img = itemIcon(item);
     info.life = info.max = (cfg.infoDuration ?? 1.6) + (good ? 0 : 0.6);
     const trad = (cfg.infoLine ?? '{label} = {french}').replace('{label}', item.label).replace('{french}', item.french ?? '');
-    if (good) { info.line1 = trad; info.line2 = item.gloss ?? ''; }
-    else { info.line1 = (cfg.wrongInfo ?? '{bin}').replace('{bin}', bin ? bin.label : ''); info.line2 = trad; }
+    if (good) { info.line1 = trad; info.line2 = ''; }
+    else { info.line1 = (cfg.wrongInfo ?? '{bin}').replace('{bin}', bin ? bin.label : ''); info.line2 = ''; }
   }
 
   const card = {
@@ -250,7 +250,6 @@ export function triExpressScene(app, done) {
       popup(bin.cx, bin.cy, `+${pts}`, C.yellow, 34);
       if (S.combo > prevCombo) {
         S.comboPulse = 1;
-        popup(W / 2, L.cardY - L.cardH / 2 - 8, `${cfg.comboText ?? ui.combo} x${S.combo}`, '#FF8A1F', 34);
         app.sfx?.play?.('combo', { level: S.combo });
       } else {
         app.sfx?.play?.('coin', { combo: Math.min(7, S.streak) });

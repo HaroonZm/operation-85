@@ -513,7 +513,7 @@ export function excelPoupetScene(app, done) {
       resSub.textContent = C.quickActionSuccess ?? 'MACRO RÉUSSIE !';
     } else {
       resMain.textContent = C.quickActionMiss ?? 'Trop tard !';
-      resSub.textContent = pick(C.feedbackMiss ?? ['…']);
+      resSub.textContent = '';
     }
     res.classList.toggle('miss', !win);
     restartAnim(res, 'on', ['on']);

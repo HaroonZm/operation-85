@@ -601,7 +601,6 @@ export function endScene(app, done, { rows, total, rankTitle, relaysHit }) {
   const totalCell = el('td', {}, '0');
   const totalRow = el('tr', { class: 'total end-pending' }, [el('td', {}, ui.endTotal), totalCell]);
   const table = el('table', { class: 'score-table' }, [...rowEls, totalRow]);
-  const rankEl = el('div', { class: 'rank-title end-pending' }, `« ${rankTitle} »`);
   const family = el('div', { style: 'display:flex;flex-wrap:wrap;justify-content:center;gap:2px;flex-shrink:0' },
     FAMILY.map((id) => AvatarSvg(app.character(id), { size: 34 })));
   const actions = el('div', { class: 'end-actions' }, [
@@ -615,7 +614,6 @@ export function endScene(app, done, { rows, total, rankTitle, relaysHit }) {
     el('div', { style: 'font-family:var(--font-display);font-size:38px;text-shadow:0 3px 0 #0051FF' }, ui.endTitle),
     app.H >= 1000 ? family : null,   // short phones (H 900): no room, keep Rejouer/Classement on screen
     el('div', { class: 'panel' }, table),
-    rankEl,
     actions,
   ]));
 
@@ -658,7 +656,6 @@ export function endScene(app, done, { rows, total, rankTitle, relaysHit }) {
       }
       if (stage === 1 && t >= RANK_AT) {
         stage = 2;
-        rankEl.classList.replace('end-pending', 'end-pop');
         app.sfx?.play?.('bonus');
         app.shake?.(); app.vibrate?.(40);
         burst();
@@ -722,7 +719,7 @@ export function leaderboardScene(app, done, { highlight = null } = {}) {
       const medal = ['🥇', '🥈', '🥉'][i] ?? String(i + 1);
       body.append(el('tr', { class: row.id != null && row.id === highlight ? 'me' : '' }, [
         el('td', {}, medal),
-        el('td', {}, [el('div', { style: 'font-weight:700' }, row.player_name), el('div', { style: 'font-size:15px;opacity:.7;line-height:1.2' }, row.rank_title)]),
+        el('td', { style: 'font-weight:700' }, row.player_name),
         el('td', { class: 'num' }, Number(row.score).toLocaleString('fr-FR')),
         el('td', { class: 'num' }, `${row.relays_hit ?? 0}/3`),
       ]));
