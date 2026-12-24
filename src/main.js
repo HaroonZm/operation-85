@@ -12,6 +12,16 @@ import { triExpressScene } from './minigames/triExpress.js';
 import { excelPoupetScene } from './minigames/excelPoupet.js';
 import { skiRelayScene } from './minigames/skiRelay.js';
 
+// Everything (scores, name, progress, letter seen) is stored on each device. Changing DATA_VERSION wipes it
+// once per device at the next launch. Do NOT change it after the gift is given: real scores would be lost.
+const DATA_VERSION = '2026-12-24';
+try {
+  if (localStorage.getItem('op85_dataVersion') !== DATA_VERSION) {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('op85_') && k !== 'op85_muted') localStorage.removeItem(k);
+    localStorage.setItem('op85_dataVersion', DATA_VERSION);
+  }
+} catch { /* storage blocked */ }
+
 const content = await fetch(new URL('./data/gameContent.json', import.meta.url)).then((r) => r.json());
 const app = createApp({ content, sfx });
 document.getElementById('rotate').textContent = content.ui.rotateHint;
