@@ -1,140 +1,132 @@
 /**
- * Leaderboard service — Supabase REST (PostgREST) with a localStorage fallback.
- * Config: VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY (Vite) else src/config.js.
+ * Family leaderboard: one line per name, with that name's best score.
+ * Every device keeps a full copy and merges it with the shared text (config.js) on each visit. Merging only ever
+ * keeps the best score per name, so two players saving together, a network cut or a wiped shared text all repair
+ * themselves the next time a device opens the game.
  */
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js';
+import { BOARD_URL } from '../config.js';
 
 const LOCAL_KEY = 'op85_scores';
-const LOCAL_MAX = 200;
-const TIMEOUT_MS = 6000;
+const MAX_ROWS = 100;
 const NAME_MAX = 20;
+const SCORE_MAX = 100000;
+const TIMEOUT_MS = 6000;
 
-// import.meta.env only exists under Vite: access it defensively.
-let env = {};
-try { env = import.meta.env || {}; } catch { env = {}; }
+// ------------------------------------------------------------------ rows
 
-const BASE_URL = String(env.VITE_SUPABASE_URL || SUPABASE_URL || '').trim().replace(/\/+$/, '');
-const ANON_KEY = String(env.VITE_SUPABASE_ANON_KEY || SUPABASE_ANON_KEY || '').trim();
-
-/** True when a Supabase project is configured. */
-export function isOnline() {
-  return !!(BASE_URL && ANON_KEY);
+function cleanName(name) {
+  // Array.from: slice by code point so an emoji is never cut in half
+  const s = String(name ?? '').normalize('NFC').replace(/[\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim();
+  return Array.from(s).slice(0, NAME_MAX).join('').trim() || '???';
 }
+const int = (v, max) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
+/** "Odile", "odile " and "ODILE" are the same player. */
+const nameId = (name) => cleanName(name).toLocaleLowerCase('fr');
 
-// ------------------------------------------------------------------ helpers
-
-function sanitizeName(name) {
-  // Array.from: slice by code point so an emoji is never cut in half (lone surrogate -> rejected by Postgres)
-  const s = Array.from(String(name ?? '').replace(/[\u0000-\u001f\u007f]/g, '').trim()).slice(0, NAME_MAX).join('').trim();
-  return s || '???';
-}
-
-function normalizeRow(r) {
+function cleanRow(r) {
+  const at = new Date(r.created_at ?? NaN);
   return {
-    id: r.id,
-    player_name: sanitizeName(r.player_name),
-    score: Math.max(0, Math.round(Number(r.score) || 0)),
-    rank_title: r.rank_title ?? '',
-    relays_hit: Math.max(0, Math.min(3, Math.round(Number(r.relays_hit) || 0))),
-    created_at: r.created_at || new Date().toISOString(),
+    id: nameId(r.player_name),
+    player_name: cleanName(r.player_name),
+    score: int(r.score, SCORE_MAX),
+    relays_hit: int(r.relays_hit, 3),
+    created_at: (isNaN(at) ? new Date(0) : at).toISOString(),
   };
 }
 
-const byScoreDesc = (a, b) => b.score - a.score || String(a.created_at).localeCompare(String(b.created_at));
+// total order: every device must pick the same winner, whatever the order of the merge
+const best = (a, b) => b.score - a.score || a.created_at.localeCompare(b.created_at)
+  || b.relays_hit - a.relays_hit || (a.player_name < b.player_name ? -1 : a.player_name > b.player_name ? 1 : 0);
 
-function headers(extra = {}) {
-  return {
-    apikey: ANON_KEY,
-    Authorization: `Bearer ${ANON_KEY}`,
-    'Content-Type': 'application/json',
-    ...extra,
-  };
-}
-
-async function fetchWithTimeout(url, opts = {}) {
-  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), TIMEOUT_MS) : null;
-  try {
-    const res = await fetch(url, { ...opts, signal: ctrl?.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res;
-  } finally {
-    if (timer) clearTimeout(timer);
+/** Best score of each name, highest first. */
+function merge(...lists) {
+  const byName = new Map();
+  for (const raw of lists.flat()) {
+    if (!raw || typeof raw !== 'object') continue;
+    let row;
+    try { row = cleanRow(raw); } catch { continue; }   // damaged line: ignore it
+    const old = byName.get(row.id);
+    if (!old || best(row, old) < 0) byName.set(row.id, row);
   }
+  return [...byName.values()].sort(best).slice(0, MAX_ROWS);
 }
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-// ------------------------------------------------------------------ local storage
+// ------------------------------------------------------------------ device copy
 
+let memory = [];   // used when the browser blocks storage
 function readLocal() {
   try {
     const arr = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]');
-    return Array.isArray(arr) ? arr.map(normalizeRow) : [];
-  } catch { return []; }
+    return merge(memory, Array.isArray(arr) ? arr : []);
+  } catch { return merge(memory); }
+}
+function keepLocal(rows) {
+  memory = merge(readLocal(), rows);
+  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(memory)); } catch { /* storage blocked */ }
+  return memory;
 }
 
-function writeLocal(rows) {
-  try { localStorage.setItem(LOCAL_KEY, JSON.stringify(rows.slice(0, LOCAL_MAX))); } catch { /* quota / private mode */ }
+// ------------------------------------------------------------------ shared text
+
+async function request(opts = {}) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(BOARD_URL, { cache: 'no-store', ...opts, signal: ctrl.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.text();
+  } finally { clearTimeout(timer); }
+}
+async function readShared() {
+  const text = (await request()).trim();
+  if (!text) return [];
+  const rows = JSON.parse(text);             // an error page is not a board: throws, so nothing is overwritten
+  if (!Array.isArray(rows)) throw new Error('unexpected board');
+  return rows;
 }
 
-function saveLocal(entry) {
-  const row = normalizeRow({
-    ...entry,
-    id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    created_at: new Date().toISOString(),
+let last = Promise.resolve();
+/** Merge this device with the shared board. Resolves to true when both hold the same scores. One at a time. */
+function sync() {
+  last = last.then(async () => {
+    try {
+      for (let i = 0; i < 4; i++) {
+        const shared = await readShared();
+        const all = keepLocal(shared);
+        if (same(all, merge(shared))) return true;
+        // text/plain keeps this a simple request; read again afterwards in case someone saved at the same moment
+        await request({ method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(all) });
+        await new Promise((r) => setTimeout(r, 150 + Math.random() * 350));
+      }
+    } catch (err) { console.warn('[leaderboard] shared board unreachable, will retry', err); }
+    return false;
   });
-  const rows = readLocal();
-  rows.push(row);
-  rows.sort(byScoreDesc);
-  writeLocal(rows);
-  return row;
+  return last;
 }
 
 // ------------------------------------------------------------------ public API
 
-/** Insert a score. Returns the inserted row (with id). Never throws. */
-export async function submitScore({ player_name, score, rank_title, relays_hit }) {
-  const entry = normalizeRow({ player_name, score, rank_title, relays_hit });
-  const payload = {
-    player_name: entry.player_name,
-    score: Math.min(100000, entry.score),
-    rank_title: entry.rank_title,
-    relays_hit: entry.relays_hit,
-  };
-  if (isOnline()) {
-    try {
-      const res = await fetchWithTimeout(`${BASE_URL}/rest/v1/scores`, {
-        method: 'POST',
-        headers: headers({ Prefer: 'return=representation' }),
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      const row = Array.isArray(data) ? data[0] : data;
-      if (row && row.id != null) return normalizeRow(row);
-      throw new Error('empty response');
-    } catch (err) {
-      console.warn('[leaderboard] online submit failed, saving locally', err);
-    }
-  }
-  return saveLocal(payload);
+/** Send what this device holds (called when the game opens or the network is back). Never throws. */
+export const syncScores = () => sync();
+
+/** Save a score on the device; it is sent in the background. Returns the row. Never throws. */
+export async function submitScore({ player_name, score, relays_hit }) {
+  const row = cleanRow({ player_name, score, relays_hit, created_at: new Date().toISOString() });
+  keepLocal([row]);
+  sync();
+  setTimeout(sync, 10000);                   // checks: another phone may have saved over it, or the network was weak
+  setTimeout(sync, 30000);
+  return row;
 }
 
-/** Top scores sorted by score desc. Falls back to local storage on any failure. */
-export async function fetchScores(limit = 50) {
-  const n = Math.max(1, Math.min(1000, Math.floor(limit) || 50));
-  if (isOnline()) {
-    try {
-      const res = await fetchWithTimeout(
-        `${BASE_URL}/rest/v1/scores?select=*&order=score.desc&limit=${n}`,
-        { method: 'GET', headers: headers() },
-      );
-      const data = await res.json();
-      if (Array.isArray(data)) return data.map(normalizeRow).sort(byScoreDesc).slice(0, n);
-      throw new Error('bad response');
-    } catch (err) {
-      console.warn('[leaderboard] online fetch failed, using local scores', err);
-    }
-  }
-  return readLocal().sort(byScoreDesc).slice(0, n);
+/** What this device already knows, at once. */
+export const readBoard = (limit = 50) => readLocal().slice(0, limit);
+
+/** { rows, shared }: shared = false when only this device's copy could be read. Never throws. */
+export async function fetchBoard(limit = 50) {
+  const shared = await sync();
+  return { rows: readBoard(limit), shared };
 }
 
 /** Download rows as a French-Excel-friendly CSV (BOM, ';', CRLF). */
@@ -145,9 +137,9 @@ export function exportCsv(rows, filename = 'classement.csv') {
       const dt = new Date(d);
       return isNaN(dt) ? '' : dt.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
     };
-    const lines = [['Rang', 'Joueur', 'Score', 'Titre', 'Relais', 'Date'].map(q).join(';')];
+    const lines = [['Rang', 'Joueur', 'Score', 'Relais', 'Date'].map(q).join(';')];
     (rows || []).forEach((r, i) => {
-      lines.push([i + 1, r.player_name, r.score, r.rank_title, r.relays_hit ?? 0, fmtDate(r.created_at)].map(q).join(';'));
+      lines.push([i + 1, r.player_name, r.score, r.relays_hit ?? 0, fmtDate(r.created_at)].map(q).join(';'));
     });
     const csv = '﻿' + lines.join('\r\n') + '\r\n';
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });

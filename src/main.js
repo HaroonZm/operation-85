@@ -7,6 +7,7 @@ import { sfx } from './audio/sfx.js';
 import { dialogueScene } from './ui/dialogue.js';
 import { phoneCallScene } from './ui/phoneCall.js';
 import { titleScene, letterScene, routeMapScene, howToScene, flashInfoScene, endScene, leaderboardScene, familyPhotoScene, computeRank } from './ui/screens.js';
+import { syncScores } from './services/leaderboard.js';
 import { roadScene } from './engine/roadEngine.js';
 import { triExpressScene } from './minigames/triExpress.js';
 import { excelPoupetScene } from './minigames/excelPoupet.js';
@@ -25,6 +26,9 @@ try {
 const content = await fetch(new URL('./data/gameContent.json', import.meta.url)).then((r) => r.json());
 const app = createApp({ content, sfx });
 document.getElementById('rotate').textContent = content.ui.rotateHint;
+syncScores();          // send the scores this device still holds
+window.addEventListener('online', () => syncScores());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncScores(); });
 window.__booted?.();   // hides the loading message of index.html
 
 // ------------------------------------------------------------------ mute

@@ -6,7 +6,7 @@ import { el, clamp, easeOutCubic, easeOutBack } from '../engine/app.js';
 import { AvatarSvg, avatarImage } from '../components/AvatarSvg.js';
 import { drawAlpineSide } from '../components/alpineCar.js';
 import { drawBackdrop, roundRect } from './backdrop.js';
-import { submitScore, fetchScores, isOnline, exportCsv } from '../services/leaderboard.js';
+import { submitScore, fetchBoard, readBoard, exportCsv } from '../services/leaderboard.js';
 
 const FAMILY = ['christophe', 'wife', 'parent_1', 'parent_2', 'brother', 'kid_1', 'kid_2', 'kid_3'];
 
@@ -560,7 +560,7 @@ export function endScene(app, done, { rows, total, rankTitle, relaysHit }) {
     if (saving) return saving;
     submit.disabled = true; submit.textContent = ui.endSubmitting;
     try { localStorage.setItem('op85_name', name); } catch { /* storage blocked */ }
-    saving = submitScore({ player_name: name, score: total, rank_title: rankTitle, relays_hit: relaysHit })
+    saving = submitScore({ player_name: name, score: total, relays_hit: relaysHit })
       .then((row) => { savedRow = row ?? { id: null }; return savedRow; })
       .catch((err) => {
         console.error(err);
@@ -694,7 +694,7 @@ export function leaderboardScene(app, done, { highlight = null } = {}) {
   let t = 0;
   let rows = [];
   const body = el('tbody');
-  const info = el('div', { style: 'font-size:17px;opacity:.8;text-align:center' }, isOnline() ? ui.boardOnline : ui.boardLocal);
+  const info = el('div', { style: 'font-size:17px;opacity:.8;text-align:center' }, '…');
   const csvBtn = el('button', { class: 'btn excel small', style: 'width:100%' }, '📊 ' + ui.csvExport);
   csvBtn.addEventListener('click', () => { app.sfx?.play?.('bonus'); exportCsv(rows, ui.csvFilename); });
   const table = el('table', { class: 'board' }, [
@@ -710,9 +710,7 @@ export function leaderboardScene(app, done, { highlight = null } = {}) {
     el('button', { class: 'btn secondary small', style: 'width:100%', onclick: () => { app.sfx?.play?.('back'); done({ action: 'back' }); } }, ui.boardBack),
   ]));
   let alive = true;
-  body.append(el('tr', {}, el('td', { colspan: '4' }, '…')));
-  fetchScores(50).then((r) => {
-    if (!alive) return;
+  function show(r) {
     rows = r;
     body.replaceChildren();
     if (!r.length) { body.append(el('tr', {}, el('td', { colspan: '4' }, ui.boardEmpty))); return; }
@@ -730,6 +728,14 @@ export function leaderboardScene(app, done, { highlight = null } = {}) {
       const me = body.querySelector('tr.me');
       if (me) boardPanel.scrollTop = Math.max(0, me.offsetTop + table.offsetTop - boardPanel.clientHeight / 2 + me.offsetHeight / 2);
     });
+  }
+  // the device's own copy first, then the whole family once the network answers
+  const known = readBoard(50);
+  if (known.length) show(known); else body.append(el('tr', {}, el('td', { colspan: '4' }, '…')));
+  fetchBoard(50).then(({ rows: r, shared }) => {
+    if (!alive) return;
+    info.textContent = shared ? ui.boardOnline : ui.boardUnreachable;
+    show(r);
   }).catch((err) => { body.replaceChildren(el('tr', {}, el('td', { colspan: '4' }, String(err?.message ?? err)))); });
   return {
     update(dt) { t += dt; },
